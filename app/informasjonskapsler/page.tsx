@@ -7,6 +7,7 @@ import { cookieCategories, legal } from "@/lib/content/legal"
 export const metadata: Metadata = {
   title: "Informasjonskapsler",
   description: `Oversikt over informasjonskapsler og personverninnstillinger hos ${legal.controller}.`,
+  alternates: { canonical: "/informasjonskapsler" },
 }
 
 export default function CookiesPage() {

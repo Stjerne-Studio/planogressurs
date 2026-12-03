@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer"
 import { SiteShell } from "@/components/site-shell"
 import { ThemeProvider } from "@/components/theme-provider"
 import { firm } from "@/lib/content/firm"
+import { services } from "@/lib/content/services"
 import { cn } from "@/lib/utils"
 
 const geist = Geist({
@@ -54,15 +55,23 @@ export const metadata: Metadata = {
   },
 }
 
+const plainOrgNumber = firm.orgNumber.replace(/\s/g, "")
+
+// schema.org for search engines and AI answers. sameAs points at public registers (and the leader's LinkedIn)
+// that confirm who the firm is.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": `${firm.url}/#firma`,
   name: firm.name,
   url: firm.url,
+  description,
+  logo: `${firm.url}${firm.logo.src}`,
   image: `${firm.url}/media/hero-gluggelokka.jpg`,
-  
   email: firm.email,
-  telephone: firm.phone,
+  telephone: firm.phoneHref.replace("tel:", ""),
+  foundingDate: String(firm.founded),
+  identifier: { "@type": "PropertyValue", propertyID: "Organisasjonsnummer", value: plainOrgNumber },
   address: {
     "@type": "PostalAddress",
     streetAddress: `${firm.street} (${firm.place})`,
@@ -73,7 +82,17 @@ const jsonLd = {
   areaServed: "NO",
   openingHours: "Mo-Fr 08:00-16:00",
   inLanguage: "nb-NO",
-  
+  knowsAbout: services.flatMap((service) => [service.title, ...service.offers]),
+  founder: {
+    "@type": "Person",
+    name: firm.leader.name,
+    jobTitle: firm.leader.title,
+    sameAs: [firm.leader.linkedin],
+  },
+  sameAs: [
+    `https://virksomhet.brreg.no/nb/oppslag/enheter/${plainOrgNumber}`,
+    `https://sgregister.dibk.no/enterprises/${plainOrgNumber}`,
+  ],
 }
 
 export default function RootLayout({
@@ -89,7 +108,7 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, geist.variable, instrumentSerif.variable, "font-sans")}
     >
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         <ThemeProvider defaultTheme="light" enableSystem={false}>
           <a
             href="#innhold"

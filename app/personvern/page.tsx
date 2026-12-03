@@ -7,6 +7,7 @@ import { legal } from "@/lib/content/legal"
 export const metadata: Metadata = {
   title: "Personvernerklæring",
   description: `Slik behandler ${legal.controller} personopplysninger på nettsiden og i henvendelser.`,
+  alternates: { canonical: "/personvern" },
 }
 
 export default function PrivacyPage() {

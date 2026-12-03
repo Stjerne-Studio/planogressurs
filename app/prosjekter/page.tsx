@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Prosjekter",
   description:
     "Utvalg av reguleringsplaner, uterom, boliger, fritidsbebyggelse, næring og hagedesign fra Plan og Ressurs AS.",
+  alternates: { canonical: "/prosjekter" },
 }
 
 export default function ProjectsPage() {

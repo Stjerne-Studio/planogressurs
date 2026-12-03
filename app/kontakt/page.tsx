@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Kontakt",
   description:
     "Kontakt Plan og Ressurs AS. Post- og besøksadresse på Quben i Kongsberg.",
+  alternates: { canonical: "/kontakt" },
 }
 
 export default function ContactPage() {

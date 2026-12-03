@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Om",
   description:
     "Plan og Ressurs AS ledes av landskapsarkitekt MNLA Joar-André Halling. Kontoret er sentralt godkjent og holder til på Quben i Kongsberg.",
+  alternates: { canonical: "/om" },
 }
 
 export default function AboutPage() {

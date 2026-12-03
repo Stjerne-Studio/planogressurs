@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "Tjenester",
   description:
     "Eiendomsutvikling, landskapsarkitektur og arealplanlegging for utbyggere, entreprenører, kommuner og private.",
+  alternates: { canonical: "/tjenester" },
 }
 
 export default function ServicesPage() {

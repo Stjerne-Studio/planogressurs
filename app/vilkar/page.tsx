@@ -7,6 +7,7 @@ import { legal } from "@/lib/content/legal"
 export const metadata: Metadata = {
   title: "Bruksvilkår",
   description: `Vilkår for bruk av nettsiden til ${legal.controller}.`,
+  alternates: { canonical: "/vilkar" },
 }
 
 export default function TermsPage() {

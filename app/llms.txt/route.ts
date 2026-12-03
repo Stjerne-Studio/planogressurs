@@ -1,0 +1,55 @@
+import { firm, nav } from "@/lib/content/firm"
+import { projects } from "@/lib/content/projects"
+import { services } from "@/lib/content/services"
+import { categoryLabel } from "@/lib/content/types"
+
+/**
+ * /llms.txt: the firm in plain text for ChatGPT, Claude and Perplexity (llmstxt.org). Built from the same content
+ * files as the pages, so a new project or service shows up here on the next deploy.
+ */
+export const dynamic = "force-static"
+
+export function GET() {
+  const lines = [
+    `# ${firm.name}`,
+    "",
+    `> Rådgivningskontor for areal og landskap på ${firm.place} i ${firm.city}, etablert i ${firm.founded}. Arbeider med arealplanlegging, landskapsarkitektur og eiendomsutvikling for utbyggere, entreprenører, kommuner og private, fra idé til vedtak. Sentralt godkjent.`,
+    "",
+    "Alt innhold på nettsiden er på norsk (bokmål).",
+    "",
+    "## Tjenester",
+    "",
+    ...services.flatMap((service) => [
+      `### ${service.title}`,
+      "",
+      service.lead,
+      "",
+      ...service.offers.map((offer) => `- ${offer}`),
+      "",
+    ]),
+    "## Sider",
+    "",
+    `- [Forside](${firm.url}/): tjenester, utvalgte prosjekter og arbeidsmetode`,
+    ...nav.map((item) => `- [${item.label}](${firm.url}${item.href})`),
+    "",
+    "## Prosjekter",
+    "",
+    ...projects.map(
+      (project) =>
+        `- [${project.title}](${firm.url}/prosjekter/${project.slug}): ${project.summary} (${categoryLabel(project.category)}, ${project.location}, ${project.year})`,
+    ),
+    "",
+    "## Kontakt",
+    "",
+    `- ${firm.name}, org.nr. ${firm.orgNumber}`,
+    `- ${firm.street}, ${firm.place}, ${firm.postalCode} ${firm.city}`,
+    `- Telefon: ${firm.phone}`,
+    `- E-post: ${firm.email}`,
+    `- Åpent: ${firm.hours}`,
+    `- Daglig leder: ${firm.leader.name}, ${firm.leader.title.replace(/ og daglig leder$/, "")}`,
+    "",
+  ]
+  return new Response(lines.join("\n"), {
+    headers: { "content-type": "text/plain; charset=utf-8" },
+  })
+}
