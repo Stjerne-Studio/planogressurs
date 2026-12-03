@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
       { source: "/projects-6-2", destination: "/prosjekter?kategori=fritidsboliger", permanent: true },
       { source: "/projects-6-3", destination: "/prosjekter?kategori=naering", permanent: true },
       { source: "/projects-6-4", destination: "/prosjekter?kategori=kombinerte", permanent: true },
+      { source: "/eiendomsutvikling", destination: "/fagartikler#eiendomsutvikling", permanent: true },
+      { source: "/landskapsarkitektur", destination: "/fagartikler#landskapsarkitektur", permanent: true },
+      { source: "/arealplanlegging", destination: "/fagartikler#arealplanlegging", permanent: true },
       { source: "/projects-6-5", destination: "/prosjekter?kategori=hagedesign", permanent: true },
     ]
   },

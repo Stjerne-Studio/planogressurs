@@ -1,4 +1,6 @@
+import { articleCategories, articlesIn } from "@/lib/content/articles"
 import { faqGroups } from "@/lib/content/faq"
+import { glossary } from "@/lib/content/glossary"
 import { firm, nav } from "@/lib/content/firm"
 import { projects } from "@/lib/content/projects"
 import { services } from "@/lib/content/services"
@@ -33,6 +35,8 @@ export function GET() {
     `- [Forside](${firm.url}/): tjenester, utvalgte prosjekter og arbeidsmetode`,
     ...nav.map((item) => `- [${item.label}](${firm.url}${item.href})`),
     `- [Ofte stilte spørsmål](${firm.url}/faq)`,
+    `- [Fagartikler](${firm.url}/fagartikler)`,
+    `- [Miniordbok](${firm.url}/miniordbok)`,
     "",
     "## Prosjekter",
     "",
@@ -40,6 +44,18 @@ export function GET() {
       (project) =>
         `- [${project.title}](${firm.url}/prosjekter/${project.slug}): ${project.summary} (${categoryLabel(project.category)}, ${project.location}, ${project.year})`,
     ),
+    "",
+    "## Fagartikler",
+    "",
+    ...articleCategories.flatMap((category) => [
+      `### ${category.title}`,
+      "",
+      ...articlesIn(category.id).map((article) => `- [${article.title}](${firm.url}/fagartikler/${article.slug}): ${article.summary}`),
+      "",
+    ]),
+    "## Miniordbok",
+    "",
+    ...glossary.flatMap((group) => group.terms.map((item) => `- **${item.term}**: ${item.definition}`)),
     "",
     "## Ofte stilte spørsmål",
     "",

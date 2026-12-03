@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 
 import { firm } from "@/lib/content/firm"
+import { articles } from "@/lib/content/articles"
 import { projects } from "@/lib/content/projects"
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/om",
     "/kontakt",
     "/faq",
+    "/fagartikler",
+    "/miniordbok",
     "/personvern",
     "/informasjonskapsler",
     "/vilkar",
@@ -25,5 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
   }))
 
-  return [...staticRoutes, ...projectRoutes]
+  const articleRoutes = articles.map((article) => ({
+    url: `${firm.url}/fagartikler/${article.slug}`,
+    lastModified,
+  }))
+
+  return [...staticRoutes, ...projectRoutes, ...articleRoutes]
 }
