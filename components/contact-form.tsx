@@ -13,7 +13,7 @@ import { createPortal } from "react-dom"
 import { X } from "lucide-react"
 import Link from "next/link"
 
-import { sendContact } from "@/app/kontakt/actions"
+import { sendContact } from "@/app/(site)/kontakt/actions"
 import { buttonVariants } from "@/components/ui/button"
 import { firm, inquiryTypes } from "@/lib/content/firm"
 import { initialContactState, parseInquiry } from "@/lib/contact-inquiry"

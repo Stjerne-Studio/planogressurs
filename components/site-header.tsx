@@ -4,13 +4,20 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Menu, X } from "lucide-react"
+import { useSite } from "@stjerne/editor/site-context"
+import type { NavLink } from "@stjerne/editor/site"
 
-import { firm, nav } from "@/lib/content/firm"
+import { firm } from "@/lib/content/firm"
 import { cn } from "@/lib/utils"
 
-export function SiteHeader() {
+/**
+ * The name and the menu come from the site settings in Stjerne Editor. `home` draws the header as on the front
+ * page (see-through over the hero until you scroll); Stjerne Editor sets it, since its address isn't "/".
+ */
+export function SiteHeader({ home: homeProp }: { home?: boolean } = {}) {
   const pathname = usePathname()
-  const home = pathname === "/"
+  const { brandName, nav, business } = useSite()
+  const home = homeProp ?? pathname === "/"
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const overlay = home && !scrolled && !open
@@ -51,15 +58,15 @@ export function SiteHeader() {
     >
       <div className="relative z-50 mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5">
         <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
-          <span className="text-lg tracking-tight">{firm.shortName}</span>
+          <span className="text-lg tracking-tight">{brandName || firm.shortName}</span>
         </Link>
         <nav aria-label="Hovedmeny" className="hidden items-center gap-7 md:flex">
           {nav.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
+            const active = isActive(item, pathname)
             return (
-              <Link
+              <MenuLink
                 key={item.href}
-                href={item.href}
+                item={item}
                 className={cn(
                   "text-xs font-semibold tracking-[0.18em] text-white/80 uppercase hover:text-white",
                   active && "text-white underline decoration-lime-on-dark decoration-2 underline-offset-8"
@@ -67,7 +74,7 @@ export function SiteHeader() {
                 aria-current={active ? "page" : undefined}
               >
                 {item.label}
-              </Link>
+              </MenuLink>
             )
           })}
         </nav>
@@ -95,11 +102,11 @@ export function SiteHeader() {
           <div className="h-16 shrink-0" />
           <ul className="flex flex-1 flex-col justify-center gap-2 px-6">
             {nav.map((item, index) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
+              const active = isActive(item, pathname)
               return (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
+                  <MenuLink
+                    item={item}
                     className={cn(
                       "flex items-baseline gap-4 py-2 text-4xl tracking-tight",
                       active ? "text-white" : "text-white/70"
@@ -108,16 +115,30 @@ export function SiteHeader() {
                   >
                     <span className="font-mono text-xs tracking-[0.16em] text-lime-on-dark">0{index + 1}</span>
                     {item.label}
-                  </Link>
+                  </MenuLink>
                 </li>
               )
             })}
           </ul>
           <p className="flex items-center justify-between gap-4 px-6 py-8 text-xs tracking-[0.18em] text-white/55 uppercase">
-            <span>{firm.city}</span>
+            <span>{business.place}</span>
           </p>
         </nav>
       ) : null}
     </header>
   )
+}
+
+function isActive(item: NavLink, pathname: string) {
+  if (item.external || !item.href.startsWith("/")) return false
+  return pathname === item.href || pathname.startsWith(`${item.href}/`)
+}
+
+/** A page on the site opens with Next's Link; a link to another site opens in a new tab. */
+function MenuLink({
+  item,
+  ...props
+}: { item: NavLink } & Omit<React.ComponentProps<"a">, "href">) {
+  if (item.external) return <a href={item.href} target="_blank" rel="noopener noreferrer" {...props} />
+  return <Link href={item.href} {...props} />
 }

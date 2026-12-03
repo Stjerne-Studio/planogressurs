@@ -1,44 +1,33 @@
 import type { ReactNode } from "react"
 
 import { firm } from "@/lib/content/firm"
+import { MAX_FACTS, proofDefaults, type ProofProps } from "@/lib/home-content"
 import { cn } from "@/lib/utils"
 
-const facts = [
-  {
-    title: "MNLA",
-    text: "Landskapsarkitekt med master fra NMBU",
-    mark: <LandscapeMark />,
-  },
-  {
-    title: "Sentralt godkjent",
-    text: "Prosjektering av veg, utearealer og landskapsutforming, og søker, i tiltaksklasse 1",
-    mark: <p className="text-sm tracking-[0.14em] uppercase">SAK10</p>,
-  },
-  {
-    title: `Siden ${firm.founded}`,
-    text: "Fra idé til en plan som kan bygges",
-    mark: <p className="font-display text-5xl leading-none tracking-tight text-lime">{firm.founded}</p>,
-  },
-  {
-    title: "Kontor",
-    text: "Et kontor med rom til å skalere oppdraget",
-    mark: <PlaceMark />,
-  },
-] as const
+// One drawing per fact, in order; the third shows the year the firm was founded.
+const marks: ReactNode[] = [
+  <LandscapeMark key="landscape" />,
+  <p key="sak10" className="text-sm tracking-[0.14em] uppercase">SAK10</p>,
+  <p key="founded" className="font-display text-5xl leading-none tracking-tight text-lime">{firm.founded}</p>,
+  <PlaceMark key="place" />,
+]
 
-export function ProofStrip() {
+/** Forankring on the front page. The texts come from Stjerne Editor; the drawings stay in code. */
+export function ProofStrip({ eyebrow, facts }: ProofProps = proofDefaults) {
+  // Each text keeps its own drawing, also when one in between is left empty.
+  const shown = facts.slice(0, MAX_FACTS).map((fact, index) => ({ ...fact, index })).filter((fact) => fact.title || fact.text)
   return (
     <section className="bg-ink text-white">
       <div className="mx-auto max-w-6xl px-6 pt-12">
-        <p className="text-xs font-semibold tracking-[0.16em] text-lime uppercase">Forankring</p>
+        {eyebrow ? <p className="text-xs font-semibold tracking-[0.16em] text-lime uppercase">{eyebrow}</p> : null}
       </div>
       <ul className="mx-auto grid max-w-6xl sm:grid-cols-2 lg:grid-cols-4">
-        {facts.map((fact) => (
+        {shown.map((fact) => (
           <li
-            key={fact.title}
+            key={fact.index}
             className="reveal border-b border-white/15 px-6 py-8 last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-r lg:border-b-0 lg:last:border-r-0"
           >
-            <div className="flex h-16 items-end text-white">{fact.mark}</div>
+            <div className="flex h-16 items-end text-white">{marks[fact.index]}</div>
             <p className="mt-6 text-2xl tracking-tight">{fact.title}</p>
             <p className="mt-2 text-sm leading-relaxed text-white/70">{fact.text}</p>
           </li>

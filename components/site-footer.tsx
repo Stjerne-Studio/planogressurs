@@ -1,49 +1,74 @@
+"use client"
+
+import { Fragment } from "react"
 import Link from "next/link"
+import { addressLines } from "@stjerne/editor/site"
+import { useSite } from "@stjerne/editor/site-context"
 
 import { LinkedInIcon } from "@/components/linkedin-icon"
-import { firm, nav } from "@/lib/content/firm"
+import { firm } from "@/lib/content/firm"
 import { legalNav } from "@/lib/content/legal"
+import { hoursText } from "@/lib/site"
+import { cn } from "@/lib/utils"
 
+/**
+ * Name, text, address, opening hours, phone, e-mail, social links and the menu come from Bedriftsinfo and the
+ * site settings in Stjerne Editor. The org. number line and the legal links stay in code.
+ */
 export function SiteFooter() {
+  const { footerText, nav, business } = useSite()
+  const address = addressLines(business)
   return (
     <footer className="border-t-2 border-lime bg-ink text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="text-2xl tracking-tight text-white">{firm.name}</p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
-            Arealplanlegging, landskapsarkitektur og eiendomsutvikling.
-          </p>
-          {firm.leader.linkedin ? (
+          <p className="text-2xl tracking-tight text-white">{business.name || firm.name}</p>
+          {footerText ? <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">{footerText}</p> : null}
+          {business.socials.map((link, index) => (
           <a
-            href={firm.leader.linkedin}
+            key={link.href}
+            href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 text-xs tracking-[0.16em] text-white uppercase hover:text-white"
+            className={cn("mt-6 inline-flex items-center gap-2 text-xs tracking-[0.16em] text-white uppercase hover:text-white", index > 0 && "ml-6")}
           >
-            <LinkedInIcon />
-            LinkedIn
+            {/linkedin/i.test(link.href) ? <LinkedInIcon /> : null}
+            {link.label}
           </a>
-          ) : null}
+          ))}
         </div>
         <div>
           <p className="text-xs font-semibold tracking-[0.18em] text-white/50 uppercase">Kontakt</p>
           <address className="mt-3 space-y-1 text-sm not-italic leading-relaxed text-white/85">
+            {address.length ? (
             <p>
-              {firm.street} ({firm.place})
-              <br />
-              {firm.postalCode} {firm.city}
+              {address.map((line, index) => (
+                <Fragment key={index}>
+                  {index > 0 ? <br /> : null}
+                  {line}
+                </Fragment>
+              ))}
             </p>
-            <p>{firm.hours}</p>
+            ) : null}
+            {business.hours.map((row, index) => (
+              <p key={index}>{hoursText(row)}</p>
+            ))}
+            {business.phone ? (
             <p>
-              <a className="underline-offset-4 hover:underline" href={firm.phoneHref}>
-                {firm.phone}
+              {business.tel ? (
+              <a className="underline-offset-4 hover:underline" href={business.tel}>
+                {business.phone}
+              </a>
+              ) : business.phone}
+            </p>
+            ) : null}
+            {business.email ? (
+            <p>
+              <a className="underline-offset-4 hover:underline" href={`mailto:${business.email}`}>
+                {business.email}
               </a>
             </p>
-            <p>
-              <a className="underline-offset-4 hover:underline" href={`mailto:${firm.email}`}>
-                {firm.email}
-              </a>
-            </p>
+            ) : null}
           </address>
         </div>
         <div>
@@ -51,9 +76,15 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="text-white/80 hover:text-white">
-                  {item.label}
-                </Link>
+                {item.external ? (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white">
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link href={item.href} className="text-white/80 hover:text-white">
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
             <li>

@@ -1,12 +1,15 @@
 import type { CSSProperties, ReactNode } from "react"
 
-import { method } from "@/lib/content/firm"
+import { MAX_STEPS, methodDefaults, type Step } from "@/lib/home-content"
 import { cn } from "@/lib/utils"
 
 const marks = [SurveyMark, LayersMark, PlanMark, DialogueMark, DecisionMark]
 
-export function MethodList({ tone = "light" }: { tone?: "light" | "dark" }) {
+/** The five steps. The front page passes the texts from Stjerne Editor; Om shows today's. The drawings stay in code. */
+export function MethodList({ tone = "light", steps = methodDefaults.steps }: { tone?: "light" | "dark"; steps?: Step[] }) {
   const dark = tone === "dark"
+  // Each text keeps its own drawing, also when one in between is left empty.
+  const shown = steps.slice(0, MAX_STEPS).map((step, index) => ({ ...step, index })).filter((step) => step.title || step.text)
 
   return (
     <ol className="relative mt-14 grid gap-10 md:grid-cols-5">
@@ -19,11 +22,12 @@ export function MethodList({ tone = "light" }: { tone?: "light" | "dark" }) {
       >
         <span className="method-comet block h-full w-1/4 bg-gradient-to-r from-transparent via-lime-on-dark to-transparent" />
       </span>
-      {method.map((step, index) => {
+      {shown.map((step) => {
+        const index = step.index
         const Mark = marks[index]
         return (
           <li
-            key={step.title}
+            key={index}
             className={cn("reveal border-t pt-5 md:border-t-0 md:pt-0", dark ? "border-white/15" : "border-foreground/15")}
           >
             <div className={cn("relative z-10 flex size-12 items-center justify-center", dark ? "bg-ink" : "bg-background")}>

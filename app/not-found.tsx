@@ -1,12 +1,16 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { SiteChrome } from "@/components/site-chrome"
+
 export const metadata: Metadata = {
   title: "Siden finnes ikke",
 }
 
+/** Outside app/(site), so it draws the header and footer itself. */
 export default function NotFound() {
   return (
+    <SiteChrome>
     <div className="mx-auto max-w-3xl px-5 py-24">
       <p className="font-mono text-xs tracking-[0.18em] text-lime uppercase">404</p>
       <h1 className="mt-3 text-5xl md:text-7xl">Siden finnes ikke.</h1>
@@ -23,5 +27,6 @@ export default function NotFound() {
         </Link>
       </div>
     </div>
+    </SiteChrome>
   )
 }

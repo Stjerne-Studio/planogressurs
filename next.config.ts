@@ -1,9 +1,28 @@
 import type { NextConfig } from "next"
 
+/**
+ * Stjerne Editor (app/stjerne-editor) may only be framed by Stjerne Portalen, and is never indexed. See the README
+ * in node_modules/@stjerne/editor.
+ */
+const portal = process.env.NEXT_PUBLIC_STJERNE_PORTAL_ORIGIN || "https://portalen.stjernestudio.no"
+const editorAncestors = [...new Set([portal, ...(process.env.NODE_ENV === "production" ? [] : ["http://localhost:3001"])])].join(" ")
+
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   images: {
     qualities: [75, 100],
+  },
+  async headers() {
+    return [
+      {
+        source: "/stjerne-editor",
+        headers: [
+          { key: "Content-Security-Policy", value: `frame-ancestors ${editorAncestors}` },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "no-store" },
+        ],
+      },
+    ]
   },
   async redirects() {
     return [

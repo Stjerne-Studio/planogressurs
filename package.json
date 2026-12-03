@@ -14,6 +14,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@puckeditor/core": "0.24.2",
+    "@stjerne/editor": "file:vendor/stjerne-editor-0.4.0.tgz",
     "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
