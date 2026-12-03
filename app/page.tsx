@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { heroFrame, HeroReel } from "@/components/hero-reel"
+import { FaqList } from "@/components/faq-list"
 import { MethodList } from "@/components/method-list"
 import { ProjectCardView } from "@/components/project-card"
 import { ProofStrip } from "@/components/proof-strip"
@@ -13,6 +14,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { clients, firm } from "@/lib/content/firm"
 import { getFeaturedProjects, toProjectCards } from "@/lib/content/projects"
+import { featuredFaqs } from "@/lib/content/faq"
 import { services } from "@/lib/content/services"
 
 export const metadata: Metadata = {
@@ -135,6 +137,22 @@ export default function HomePage() {
             <h2 className="mt-3 max-w-2xl text-4xl">En forutsigbar prosess, fra første avklaring til vedtak.</h2>
           </Reveal>
           <MethodList />
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-background py-20 text-foreground" aria-labelledby="faq-title">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
+          <Reveal>
+            <p className="text-xs font-semibold tracking-[0.16em] text-lime uppercase">Ofte stilte spørsmål</p>
+            <h2 id="faq-title" className="mt-3 max-w-md text-4xl">Det mange lurer på før de starter.</h2>
+            <Link
+              href="/faq"
+              className="mt-6 inline-block text-xs font-semibold tracking-[0.14em] uppercase underline decoration-lime decoration-2 underline-offset-4"
+            >
+              Alle spørsmål og svar
+            </Link>
+          </Reveal>
+          <FaqList items={featuredFaqs} />
         </div>
       </section>
 

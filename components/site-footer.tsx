@@ -56,6 +56,11 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/faq" className="text-white/80 hover:text-white">
+                Ofte stilte spørsmål
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

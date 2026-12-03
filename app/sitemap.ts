@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/prosjekter",
     "/om",
     "/kontakt",
+    "/faq",
     "/personvern",
     "/informasjonskapsler",
     "/vilkar",

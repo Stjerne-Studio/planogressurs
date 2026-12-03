@@ -1,3 +1,4 @@
+import { faqGroups } from "@/lib/content/faq"
 import { firm, nav } from "@/lib/content/firm"
 import { projects } from "@/lib/content/projects"
 import { services } from "@/lib/content/services"
@@ -31,6 +32,7 @@ export function GET() {
     "",
     `- [Forside](${firm.url}/): tjenester, utvalgte prosjekter og arbeidsmetode`,
     ...nav.map((item) => `- [${item.label}](${firm.url}${item.href})`),
+    `- [Ofte stilte spørsmål](${firm.url}/faq)`,
     "",
     "## Prosjekter",
     "",
@@ -39,6 +41,13 @@ export function GET() {
         `- [${project.title}](${firm.url}/prosjekter/${project.slug}): ${project.summary} (${categoryLabel(project.category)}, ${project.location}, ${project.year})`,
     ),
     "",
+    "## Ofte stilte spørsmål",
+    "",
+    ...faqGroups.flatMap((group) => [
+      `### ${group.title}`,
+      "",
+      ...group.items.flatMap((item) => [`**${item.question}**`, item.answer.join(" "), ""]),
+    ]),
     "## Kontakt",
     "",
     `- ${firm.name}, org.nr. ${firm.orgNumber}`,
