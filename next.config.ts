@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/about", destination: "/kontakt", permanent: true },
       { source: "/copy-of-kontakt", destination: "/om", permanent: true },
+      { source: "/om-oss", destination: "/om", permanent: true },
       { source: "/publications", destination: "/tjenester", permanent: true },
       { source: "/inquiry-services-page", destination: "/tjenester", permanent: true },
       { source: "/s-projects-side-by-side", destination: "/prosjekter", permanent: true },
