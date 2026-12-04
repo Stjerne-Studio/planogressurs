@@ -1,8 +1,8 @@
-import { Analytics } from "@vercel/analytics/next"
 import { getSiteSettings } from "@stjerne/editor/content"
 import { SiteProvider } from "@stjerne/editor/site-context"
 
 import { CookieNotice } from "@/components/cookie-notice"
+import { SiteAnalytics } from "@/components/site-analytics"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteShell } from "@/components/site-shell"
 import { StructuredData } from "@/components/structured-data"
@@ -29,7 +29,7 @@ export async function SiteChrome({ children }: { children: React.ReactNode }) {
       <SiteShell>{children}</SiteShell>
       <SiteFooter />
       <CookieNotice />
-      <Analytics />
+      <SiteAnalytics />
     </SiteProvider>
   )
 }

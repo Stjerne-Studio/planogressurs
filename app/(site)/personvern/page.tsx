@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <LegalPage
       kicker="Personvern"
       title="Personvernerklæring"
-      updated="18. november 2026"
+      updated="4. desember 2026"
     >
       <LegalSection title="1. Hvilke opplysninger samler vi inn?">
         <p>Vi kan samle inn følgende typer personopplysninger:</p>
@@ -31,6 +31,13 @@ export default function PrivacyPage() {
             markedsføringscookies, og vi samler ikke inn bruksdata via
             informasjonskapsler.
           </li>
+          <li>
+            Bruksstatistikk: sideadresse, enhetstype og land. Hvis du godtar
+            statistikk, også omtrentlig sted (fylke og by, anslått ut fra
+            IP-adressen), hvor på siden du klikker og hvor langt ned du leser.
+            IP-adressen lagres ikke, og verktøyene lagrer ingenting i
+            nettleseren din.
+          </li>
         </ul>
       </LegalSection>
 
@@ -45,6 +52,7 @@ export default function PrivacyPage() {
             arkitektur
           </li>
           <li>ivareta nettsidens funksjonalitet og brukeropplevelse</li>
+          <li>se hvilke sider som blir brukt, slik at vi kan gjøre nettsiden bedre</li>
           <li>oppfylle juridiske forpliktelser</li>
         </ul>
       </LegalSection>
@@ -64,7 +72,13 @@ export default function PrivacyPage() {
             kontakt.
           </li>
           <li>
-            Berettiget interesse – for å ivareta nettsidens drift og sikkerhet.
+            Samtykke – for klikk, lesedybde og omtrentlig sted, hvis du godtar
+            statistikk. Du kan trekke samtykket tilbake på siden om
+            informasjonskapsler.
+          </li>
+          <li>
+            Berettiget interesse – for å ivareta nettsidens drift og sikkerhet,
+            og for å telle sidevisninger.
           </li>
           <li>
             Avtale – dersom du inngår avtale med oss om plan- og
@@ -79,7 +93,8 @@ export default function PrivacyPage() {
           formålet de ble samlet inn for, eller så lenge gjeldende lovgivning
           krever det. Henvendelser via skjema eller e-post slettes når saken er
           ferdigbehandlet, med mindre de inngår i et kundeforhold eller må
-          oppbevares etter bokførings- eller annen lov.
+          oppbevares etter bokførings- eller annen lov. Bruksstatistikken
+          slettes av seg selv: klikk etter 90 dager, resten etter 14 måneder.
         </p>
       </LegalSection>
 
@@ -122,12 +137,18 @@ export default function PrivacyPage() {
           oppga. Opplysningene lagres i vår e-post, ikke i et eget skjemasystem
           på nettsiden.
         </p>
+        <p>
+          Stjerne Studio, som utvikler og drifter nettsiden, behandler klikk,
+          lesedybde og omtrentlig sted på våre vegne, og bare etter samtykke.
+          Vercel, som leverer nettsiden, teller sidevisninger.
+        </p>
       </LegalSection>
 
       <LegalSection title="8. Informasjonskapsler (cookies)">
         <p>
-          Vi benytter ikke cookies for å analysere trafikk eller markedsføre.
-          Funksjonell lagring i nettleseren brukes kun til visningsvalg. Les mer
+          Vi benytter ikke cookies for å analysere trafikk eller markedsføre, og
+          bruksstatistikken lagrer ingenting i nettleseren. Lokal lagring i
+          nettleseren brukes bare til å huske valget ditt om statistikk. Les mer
           i{" "}
           <Link
             href="/informasjonskapsler"
