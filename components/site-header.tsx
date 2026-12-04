@@ -12,12 +12,12 @@ import { cn } from "@/lib/utils"
 
 /**
  * The name and the menu come from the site settings in Stjerne Editor. `home` draws the header as on the front
- * page (see-through over the hero until you scroll); Stjerne Editor sets it, since its address isn't "/".
+ * page (see-through over the hero until you scroll). SiteShell decides it for the public pages; Stjerne Editor
+ * sets it for its preview of the front page, since its address isn't "/".
  */
-export function SiteHeader({ home: homeProp }: { home?: boolean } = {}) {
+export function SiteHeader({ home = false }: { home?: boolean } = {}) {
   const pathname = usePathname()
   const { brandName, nav, business } = useSite()
-  const home = homeProp ?? pathname === "/"
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const overlay = home && !scrolled && !open
