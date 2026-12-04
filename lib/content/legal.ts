@@ -36,8 +36,8 @@ export const cookieCategories = [
   {
     id: "statistics",
     title: "Statistikk og analyse",
-    status: "Ikke i bruk",
-    text: "Hjelper oss å forstå hvordan nettsiden brukes, for eksempel med Google Analytics. Plan og Ressurs AS bruker ikke statistikk- eller analyseverktøy på denne nettsiden.",
+    status: "I bruk, uten cookies",
+    text: "Hjelper oss å forstå hvordan nettsiden brukes: Vercel Web Analytics teller sidevisninger, og Stjerne Studio, som drifter nettsiden, registrerer hvor på sidene det klikkes, hvor langt ned de leses og omtrentlig sted (fylke og by). Verktøyene setter ikke informasjonskapsler, lagrer ingenting i nettleseren din, lagrer ikke IP-adressen din og brukes ikke til markedsføring.",
   },
   {
     id: "marketing",

@@ -31,7 +31,8 @@ export function CookieNotice() {
   if (!visible) return null
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[70] flex justify-end p-4 md:p-5">
+    // data-stjerne-skjul: hidden when Stjerne Portalen's Varmekart shows the page.
+    <div data-stjerne-skjul className="pointer-events-none fixed inset-x-0 bottom-0 z-[70] flex justify-end p-4 md:p-5">
       <div
         role="region"
         aria-labelledby="cookie-notice-title"

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <LegalPage kicker="Personverninnstillinger" title="Informasjonskapsler">
+    <LegalPage kicker="Personverninnstillinger" title="Informasjonskapsler" updated="4. desember 2026">
       <LegalSection title="Slik bruker vi informasjonskapsler">
         <p>
           På dette nettstedet kan vi bruke informasjonskapsler (cookies) og lignende teknologi for å gi deg en best
@@ -22,8 +22,9 @@ export default function CookiesPage() {
         <p>
           I Norge krever ekomloven samtykke før lagring som ikke er strengt nødvendig for at tjenesten du ber om skal
           virke. {legal.controller} bruker ikke statistikk-, analyse- eller markedsføringscookies på denne nettsiden.
-          Derfor har vi ikke et samtykkeverktøy som Cookiebot eller tilsvarende. Den forrige nettsiden på Wix kunne
-          sette slike cookies via plattformen; det gjelder ikke her.
+          Vi måler hvordan sidene blir brukt, men med verktøy som ikke lagrer noe i nettleseren din (se Statistikk og
+          analyse under). Derfor har vi ikke et samtykkeverktøy som Cookiebot eller tilsvarende. Den forrige
+          nettsiden på Wix kunne sette slike cookies via plattformen; det gjelder ikke her.
         </p>
       </LegalSection>
 
@@ -66,8 +67,9 @@ export default function CookiesPage() {
 
       <LegalSection title="Slik endrer du innstillinger">
         <p>
-          Du kan slette lokal lagring og cookies i nettleseren din. Det finnes ingen analyse- eller
-          markedsføringsvalg å slå av, fordi slike verktøy ikke er lagt inn.
+          Du kan slette lokal lagring og cookies i nettleseren din. Statistikken lagrer ingenting i nettleseren, så
+          der er det ingenting å slette. Har du slått på «Ikke spor» (Do Not Track) eller Global Privacy Control i
+          nettleseren, sender nettsiden ingen klikk, lesedybde eller sted til Stjerne Studio.
         </p>
         <p>
           Behandling av personopplysninger utenom cookies er beskrevet i{" "}
