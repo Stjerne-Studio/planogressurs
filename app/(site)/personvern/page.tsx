@@ -32,10 +32,11 @@ export default function PrivacyPage() {
             informasjonskapsler.
           </li>
           <li>
-            Bruksstatistikk: sideadresse, enhetstype, land og omtrentlig sted
-            (fylke og by, anslått ut fra IP-adressen), hvor på siden du klikker
-            og hvor langt ned du leser. IP-adressen lagres ikke, og verktøyene
-            lagrer ingenting i nettleseren din.
+            Bruksstatistikk: sideadresse, enhetstype og land. Hvis du godtar
+            statistikk, også omtrentlig sted (fylke og by, anslått ut fra
+            IP-adressen), hvor på siden du klikker og hvor langt ned du leser.
+            IP-adressen lagres ikke, og verktøyene lagrer ingenting i
+            nettleseren din.
           </li>
         </ul>
       </LegalSection>
@@ -71,8 +72,13 @@ export default function PrivacyPage() {
             kontakt.
           </li>
           <li>
+            Samtykke – for klikk, lesedybde og omtrentlig sted, hvis du godtar
+            statistikk. Du kan trekke samtykket tilbake på siden om
+            informasjonskapsler.
+          </li>
+          <li>
             Berettiget interesse – for å ivareta nettsidens drift og sikkerhet,
-            og for bruksstatistikken.
+            og for å telle sidevisninger.
           </li>
           <li>
             Avtale – dersom du inngår avtale med oss om plan- og
@@ -132,17 +138,17 @@ export default function PrivacyPage() {
           på nettsiden.
         </p>
         <p>
-          Stjerne Studio, som utvikler og drifter nettsiden, behandler
-          bruksstatistikken på våre vegne. Vercel, som leverer nettsiden,
-          teller sidevisninger.
+          Stjerne Studio, som utvikler og drifter nettsiden, behandler klikk,
+          lesedybde og omtrentlig sted på våre vegne, og bare etter samtykke.
+          Vercel, som leverer nettsiden, teller sidevisninger.
         </p>
       </LegalSection>
 
       <LegalSection title="8. Informasjonskapsler (cookies)">
         <p>
           Vi benytter ikke cookies for å analysere trafikk eller markedsføre, og
-          bruksstatistikken lagrer ingenting i nettleseren. Funksjonell lagring
-          i nettleseren brukes kun til visningsvalg. Les mer
+          bruksstatistikken lagrer ingenting i nettleseren. Lokal lagring i
+          nettleseren brukes bare til å huske valget ditt om statistikk. Les mer
           i{" "}
           <Link
             href="/informasjonskapsler"

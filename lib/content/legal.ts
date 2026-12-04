@@ -31,13 +31,13 @@ export const cookieCategories = [
     id: "functional",
     title: "Funksjonelle",
     status: "I bruk",
-    text: "Forbedrer opplevelsen, for eksempel ved å huske at cookie-varselet er lukket. Ingen opplysninger sendes til oss.",
+    text: "Forbedrer opplevelsen, for eksempel ved å huske valget ditt om statistikk. Ingen opplysninger sendes til oss.",
   },
   {
     id: "statistics",
     title: "Statistikk og analyse",
     status: "I bruk, uten cookies",
-    text: "Hjelper oss å forstå hvordan nettsiden brukes: Vercel Web Analytics teller sidevisninger, og Stjerne Studio, som drifter nettsiden, registrerer hvor på sidene det klikkes, hvor langt ned de leses og omtrentlig sted (fylke og by). Verktøyene setter ikke informasjonskapsler, lagrer ingenting i nettleseren din, lagrer ikke IP-adressen din og brukes ikke til markedsføring.",
+    text: "Hjelper oss å forstå hvordan nettsiden brukes. Vercel Web Analytics teller sidevisninger. Hvis du godtar statistikk, registrerer Stjerne Studio, som drifter nettsiden, også hvor på sidene det klikkes, hvor langt ned de leses og omtrentlig sted (fylke og by). Verktøyene setter ikke informasjonskapsler, lagrer ingenting i nettleseren din, lagrer ikke IP-adressen din og brukes ikke til markedsføring.",
   },
   {
     id: "marketing",
