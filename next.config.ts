@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   images: {
     qualities: [75, 100],
+    // Pictures uploaded in Stjerne Editor (Vercel Blob). Other https addresses are shown unoptimised (lib/media.ts).
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com", pathname: "/**" }],
   },
   async headers() {
     return [

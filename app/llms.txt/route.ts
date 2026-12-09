@@ -1,5 +1,7 @@
+import { getStjernePage } from "@stjerne/editor/content"
+
 import { articleCategories, articlesIn } from "@/lib/content/articles"
-import { faqGroups } from "@/lib/content/faq"
+import { faqFromPage } from "@/lib/content/faq"
 import { glossary } from "@/lib/content/glossary"
 import { firm, nav } from "@/lib/content/firm"
 import { projects } from "@/lib/content/projects"
@@ -8,11 +10,15 @@ import { categoryLabel } from "@/lib/content/types"
 
 /**
  * /llms.txt: the firm in plain text for ChatGPT, Claude and Perplexity (llmstxt.org). Built from the same content
- * files as the pages, so a new project or service shows up here on the next deploy.
+ * files as the pages, so a new project or service shows up here on the next deploy. Ofte stilte spørsmål is the
+ * page /faq as published in Stjerne Editor: publishing it drops the cached copy (the page's tag), and it refreshes
+ * hourly anyway.
  */
 export const dynamic = "force-static"
+export const revalidate = 3600
 
-export function GET() {
+export async function GET() {
+  const { groups: faqGroups } = faqFromPage(await getStjernePage("/faq"))
   const lines = [
     `# ${firm.name}`,
     "",

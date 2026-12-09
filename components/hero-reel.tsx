@@ -1,22 +1,21 @@
 import Image from "next/image"
 
-export const heroFrame = {
-  src: "/media/hero-gluggelokka.jpg",
-  alt: "Gatemiljø med småhus og gangveier i Henrik Ibsens Gate, Kongsberg",
-  place: "Henrik Ibsens Gate · Kongsberg",
-  label: "01 — Boliger og landskap",
-} as const
+import { heroDefaults } from "@/lib/home-content"
+import { editorImage } from "@/lib/media"
 
-export function HeroReel() {
+/** The front page's big picture, chosen in Stjerne Editor (the Hero block); today's picture until then. */
+export function HeroReel({ image, alt }: { image: string; alt: string }) {
+  const { src, unoptimized } = editorImage(image, heroDefaults.image)
   return (
     <div className="absolute inset-0">
       <Image
-        src={heroFrame.src}
-        alt={heroFrame.alt}
+        src={src}
+        alt={alt}
         fill
         priority
         sizes="100vw"
         quality={100}
+        unoptimized={unoptimized}
         className="hero-drift object-cover"
       />
     </div>

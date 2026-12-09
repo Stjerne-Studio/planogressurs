@@ -17,6 +17,11 @@ export type HeroProps = {
   primaryHref: string
   secondaryLabel: string
   secondaryHref: string
+  /** The big picture behind the text, what it shows (for screen readers), and the place and label under it. */
+  image: string
+  alt: string
+  place: string
+  caption: string
 }
 
 export const heroDefaults: HeroProps = {
@@ -27,6 +32,10 @@ export const heroDefaults: HeroProps = {
   primaryHref: "/prosjekter",
   secondaryLabel: "Ta kontakt",
   secondaryHref: "/kontakt",
+  image: "/media/hero-gluggelokka.jpg",
+  alt: "Gatemiljø med småhus og gangveier i Henrik Ibsens Gate, Kongsberg",
+  place: "Henrik Ibsens Gate · Kongsberg",
+  caption: "01 — Boliger og landskap",
 }
 
 export type OfficeProps = { eyebrow: string; heading: string; text: string }
@@ -81,7 +90,16 @@ export const faqDefaults: FaqProps = {
 
 export const MAX_POINTS = 5
 
-export type ContactProps = { eyebrow: string; heading: string; text: string; points: TextItem[]; buttonLabel: string }
+export type ContactProps = {
+  eyebrow: string
+  heading: string
+  text: string
+  points: TextItem[]
+  buttonLabel: string
+  /** The picture behind the section (darkened), and what it shows. */
+  image: string
+  alt: string
+}
 
 export const contactDefaults: ContactProps = {
   eyebrow: "Første avklaring",
@@ -93,4 +111,6 @@ export const contactDefaults: ContactProps = {
     { text: "Om det finnes en frist eller en planstatus" },
   ],
   buttonLabel: "Kontakt oss",
+  image: "/media/24642679a11048b99fb5a1bbd536de73.jpg",
+  alt: "Boligkvartal med grønne tak og felles uteareal",
 }

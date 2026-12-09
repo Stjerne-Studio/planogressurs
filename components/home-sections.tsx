@@ -4,7 +4,7 @@ import { safeHref } from "@stjerne/editor/safe-url"
 
 import { ContactFacts } from "@/components/contact-details"
 import { FaqList } from "@/components/faq-list"
-import { heroFrame, HeroReel } from "@/components/hero-reel"
+import { HeroReel } from "@/components/hero-reel"
 import { ServiceMark } from "@/components/line-icons"
 import { MethodList } from "@/components/method-list"
 import { ProjectCardView } from "@/components/project-card"
@@ -12,10 +12,11 @@ import { Reveal } from "@/components/reveal"
 import { ScaleBar } from "@/components/scale-bar"
 import { buttonVariants } from "@/components/ui/button"
 import { clients } from "@/lib/content/firm"
-import { featuredFaqs } from "@/lib/content/faq"
+import type { Faq } from "@/lib/content/faq"
 import { getFeaturedProjects, toProjectCards } from "@/lib/content/projects"
 import { services } from "@/lib/content/services"
 import {
+  contactDefaults,
   MAX_POINTS,
   type ContactProps,
   type FaqProps,
@@ -24,21 +25,23 @@ import {
   type OfficeProps,
   type ProjectsProps,
 } from "@/lib/home-content"
+import { editorImage } from "@/lib/media"
 import { cn } from "@/lib/utils"
 
 /**
- * The front page's sections, drawn from the texts in Stjerne Editor (stjerne.config.tsx). Pictures, the services,
- * the projects, the questions and the client logos stay in code: they have pages of their own.
+ * The front page's sections, drawn from the texts and pictures in Stjerne Editor (stjerne.config.tsx). The questions
+ * are the ones marked "Vis på forsiden" on the page /faq, also edited there. The services, the projects, the
+ * drawings and the client logos stay in code: they have pages of their own.
  */
 
 const linkClass =
   "text-xs font-semibold tracking-[0.14em] uppercase underline decoration-lime decoration-2 underline-offset-4"
 
-export function HeroSection({ eyebrow, title, text, primaryLabel, primaryHref, secondaryLabel, secondaryHref }: HeroProps) {
+export function HeroSection({ eyebrow, title, text, primaryLabel, primaryHref, secondaryLabel, secondaryHref, image, alt, place, caption }: HeroProps) {
   const lines = title.split("\n").map((line) => line.trim()).filter(Boolean)
   return (
     <section className="relative min-h-[100svh] overflow-hidden bg-black text-white">
-      <HeroReel />
+      <HeroReel image={image} alt={alt} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/40" />
       <div className="relative flex min-h-[100svh] flex-col justify-end">
         <div className="mx-auto w-full max-w-6xl px-5 pt-28 pb-8">
@@ -71,12 +74,14 @@ export function HeroSection({ eyebrow, title, text, primaryLabel, primaryHref, s
             ) : null}
           </div>
         </div>
-        <div className="border-t border-white/25">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 text-[11px] tracking-[0.16em] text-white/75 uppercase">
-            <span>{heroFrame.place}</span>
-            <span>{heroFrame.label}</span>
+        {place || caption ? (
+          <div className="border-t border-white/25">
+            <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 text-[11px] tracking-[0.16em] text-white/75 uppercase">
+              <span>{place}</span>
+              <span>{caption}</span>
+            </div>
           </div>
-        </div>
+        ) : null}
       </div>
     </section>
   )
@@ -158,7 +163,7 @@ export function MethodSection({ eyebrow, heading, steps }: MethodProps) {
   )
 }
 
-export function FaqSection({ eyebrow, heading, linkLabel }: FaqProps) {
+export function FaqSection({ eyebrow, heading, linkLabel, items }: FaqProps & { items: Faq[] }) {
   return (
     <section className="border-t border-border bg-background py-20 text-foreground" aria-labelledby="faq-title">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
@@ -173,22 +178,24 @@ export function FaqSection({ eyebrow, heading, linkLabel }: FaqProps) {
             </Link>
           ) : null}
         </Reveal>
-        <FaqList items={featuredFaqs} />
+        {items.length ? <FaqList items={items} /> : null}
       </div>
     </section>
   )
 }
 
-export function ContactSection({ eyebrow, heading, text, points, buttonLabel }: ContactProps) {
+export function ContactSection({ eyebrow, heading, text, points, buttonLabel, image, alt }: ContactProps) {
   const shown = points.map((point) => point.text.trim()).filter(Boolean).slice(0, MAX_POINTS)
+  const picture = editorImage(image, contactDefaults.image)
   return (
     <section className="relative overflow-hidden bg-ink text-white">
       <div className="absolute inset-0">
         <Image
-          src="/media/24642679a11048b99fb5a1bbd536de73.jpg"
-          alt="Boligkvartal med grønne tak og felles uteareal"
+          src={picture.src}
+          alt={alt}
           fill
           sizes="100vw"
+          unoptimized={picture.unoptimized}
           className="hero-drift object-cover"
         />
       </div>
