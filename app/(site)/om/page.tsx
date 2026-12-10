@@ -23,6 +23,7 @@ export default function AboutPage() {
             alt={firm.leader.portrait.alt}
             width={firm.leader.portrait.width}
             height={firm.leader.portrait.height}
+            sizes="(min-width: 1024px) 28rem, 100vw"
             className="h-auto w-full"
             priority
           />

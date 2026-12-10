@@ -294,6 +294,12 @@
     stroke-dasharray: 0.72 0.28;
     animation: method-flow 2.6s linear infinite;
     animation-delay: var(--method-delay, 0s);
+    /* Drawn on the main thread every frame: runs only while the steps are on screen (components/on-screen-list.tsx). */
+    animation-play-state: paused;
+  }
+
+  [data-on-screen] .method-flow {
+    animation-play-state: running;
   }
 
   .method-comet {

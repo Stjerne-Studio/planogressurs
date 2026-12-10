@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react"
 
+import { OnScreenList } from "@/components/on-screen-list"
 import { MAX_STEPS, methodDefaults, type Step } from "@/lib/home-content"
 import { cn } from "@/lib/utils"
 
@@ -12,7 +13,7 @@ export function MethodList({ tone = "light", steps = methodDefaults.steps }: { t
   const shown = steps.slice(0, MAX_STEPS).map((step, index) => ({ ...step, index })).filter((step) => step.title || step.text)
 
   return (
-    <ol className="relative mt-14 grid gap-10 md:grid-cols-5">
+    <OnScreenList className="relative mt-14 grid gap-10 md:grid-cols-5">
       <span
         aria-hidden
         className={cn(
@@ -43,7 +44,7 @@ export function MethodList({ tone = "light", steps = methodDefaults.steps }: { t
           </li>
         )
       })}
-    </ol>
+    </OnScreenList>
   )
 }
 

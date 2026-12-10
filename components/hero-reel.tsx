@@ -14,7 +14,7 @@ export function HeroReel({ image, alt }: { image: string; alt: string }) {
         fill
         priority
         sizes="100vw"
-        quality={100}
+        quality={80}
         unoptimized={unoptimized}
         className="hero-drift object-cover"
       />

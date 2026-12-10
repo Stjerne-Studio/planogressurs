@@ -130,7 +130,7 @@ export function ProjectsSection({ eyebrow, heading, linkLabel }: ProjectsProps) 
           </Link>
         ) : null}
       </div>
-      <ProjectCardView project={lead} frame="bleed" priority />
+      <ProjectCardView project={lead} frame="bleed" />
       <ul className="mx-auto mt-8 grid max-w-6xl gap-8 px-5 pb-16 sm:grid-cols-3">
         {rest.map((project) => (
           <li key={project.slug}>
