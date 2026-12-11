@@ -52,11 +52,25 @@ export async function formHealth() {
   ]
   const key = process.env.BREVO_API_KEY?.trim()
   if (key) {
-    const account = await brevoGet("/v3/account", key)
-    checks.push({ id: "brevo_account", ok: account.ok, note: account.ok ? undefined : account.note })
-    if (account.ok) checks.push(await senderCheck(key, parseMailbox(from).email))
+    const access = await keyCheck(key)
+    checks.push(access.check)
+    if (access.full) checks.push(await senderCheck(key, parseMailbox(from).email))
   }
   return { tag: SITE_TAG, ok: checks.every((check) => check.ok), checks }
+}
+
+/**
+ * Brevo accepts the key. A full key reads the account. A restricted key (Brevo can limit a key to some resources) gets
+ * 403 permission_denied there, so it must reach the transactional email statistics instead; it can't read the senders
+ * either, so the sender domain is left to the send itself (a refused sender comes back as send_failed).
+ */
+async function keyCheck(key: string): Promise<{ check: Check; full: boolean }> {
+  const account = await brevoGet("/v3/account", key)
+  if (account.ok) return { check: { id: "brevo_account", ok: true }, full: true }
+  if (account.status !== 403) return { check: { id: "brevo_account", ok: false, note: account.note }, full: false }
+  const smtp = await brevoGet("/v3/smtp/statistics/aggregatedReport?days=1", key)
+  if (smtp.ok) return { check: { id: "brevo_account", ok: true, note: "begrenset nøkkel, avsenderdomenet sjekkes ikke" }, full: false }
+  return { check: { id: "brevo_account", ok: false, note: smtp.status === 403 ? "nøkkelen har ikke tilgang til e-post" : smtp.note }, full: false }
 }
 
 /** The sender's domain is authenticated in Brevo, or the address itself is an active sender. */
@@ -73,7 +87,7 @@ async function senderCheck(key: string, email: string): Promise<Check> {
   return { id: "sender_domain", ok: false, note: domains.ok ? `${domain} er ikke autentisert` : domains.note }
 }
 
-async function brevoGet(path: string, key: string): Promise<{ ok: boolean; body: unknown; note?: string }> {
+async function brevoGet(path: string, key: string): Promise<{ ok: boolean; status: number | null; body: unknown; note?: string }> {
   try {
     const response = await fetch(`https://api.brevo.com${path}`, {
       headers: { accept: "application/json", "api-key": key },
@@ -82,10 +96,11 @@ async function brevoGet(path: string, key: string): Promise<{ ok: boolean; body:
     })
     if (!response.ok) {
       await response.body?.cancel().catch(() => undefined)
-      return { ok: false, body: null, note: response.status === 401 ? "Brevo avviste nøkkelen (401)" : `Brevo svarte ${response.status}` }
+      const note = response.status === 401 ? "Brevo avviste nøkkelen (401)" : `Brevo svarte ${response.status}`
+      return { ok: false, status: response.status, body: null, note }
     }
-    return { ok: true, body: await response.json().catch(() => null) }
+    return { ok: true, status: response.status, body: await response.json().catch(() => null) }
   } catch {
-    return { ok: false, body: null, note: "Brevo svarte ikke" }
+    return { ok: false, status: null, body: null, note: "Brevo svarte ikke" }
   }
 }
