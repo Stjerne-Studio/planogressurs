@@ -59,32 +59,35 @@ export function renderInquiryEmail(inquiry: Inquiry): RenderedEmail {
   return { subject, html, text }
 }
 
+/**
+ * The receipt goes to an address nobody has verified, so it carries only fixed
+ * text and the chosen inquiry type (a fixed list). Never put the visitor's name
+ * or message in it: a bot could then send its own text to strangers from our domain.
+ */
 export function renderReceiptEmail(inquiry: Inquiry): RenderedEmail {
-  const { name, phone, kind, message } = inquiry
+  const { kind } = inquiry
   const subject = "Vi har mottatt henvendelsen din"
-  const rows: [string, string][] = [["Type oppdrag", kind]]
-  if (phone) rows.push(["Telefon", phone])
+  const intro =
+    "Vi har mottatt henvendelsen din. Vi tar en første avklaring og svarer til denne e-postadressen."
 
   const html = layout({
     title: subject,
-    preheader: `Takk, ${name}. Vi svarer til denne e-postadressen.`,
+    preheader: "Takk. Vi svarer til denne e-postadressen.",
     kicker: "Henvendelse mottatt",
-    heading: `Takk, ${name}.`,
-    intro:
-      "Vi har mottatt henvendelsen din. Vi tar en første avklaring og svarer til denne e-postadressen.",
-    rows,
-    message,
+    heading: "Takk for henvendelsen.",
+    intro,
+    rows: [["Type oppdrag", kind]],
+    message: "",
   })
 
   const text = [
-    `Takk, ${name}.`,
+    "Takk for henvendelsen.",
     "",
-    "Vi har mottatt henvendelsen din. Vi tar en første avklaring og svarer til denne e-postadressen.",
+    intro,
     "",
-    phone ? `Telefon: ${phone}` : "",
     `Type oppdrag: ${kind}`,
     "",
-    message,
+    "Fikk du denne e-posten uten å ha kontaktet oss? Da kan du se bort fra den.",
     "",
     firm.name,
     `${firm.street} (${firm.place})`,
@@ -185,7 +188,7 @@ function layout({
               </table>
             </td>
           </tr>
-          <tr>
+          ${message ? `<tr>
             <td style="padding:18px 28px 32px;">
               <p style="margin:0 0 10px;font-family:${SANS};font-size:11px;line-height:1.4;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:${LIME};">Melding</p>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -195,7 +198,7 @@ function layout({
                 </tr>
               </table>
             </td>
-          </tr>
+          </tr>` : ""}
           <tr>
             <td bgcolor="${BLACK}" style="background-color:${BLACK};padding:22px 28px 24px;color:#d8d8d8;">
               <p style="margin:0;font-family:${SANS};font-size:15px;line-height:1.3;letter-spacing:-0.02em;color:${WHITE};">${escapeHtml(firm.name)}</p>

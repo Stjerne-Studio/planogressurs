@@ -54,6 +54,7 @@ export async function sendContact(
       to,
       replyTo: inquiry.email,
       mail: notice,
+      tags: ["planogressurs", "henvendelse"],
     })
   } catch (error) {
     console.error(
@@ -76,6 +77,7 @@ export async function sendContact(
       to: inquiry.email,
       replyTo: firm.email,
       mail: receipt,
+      tags: ["planogressurs", "kvittering"],
     })
     receiptSent = true
   } catch (error) {

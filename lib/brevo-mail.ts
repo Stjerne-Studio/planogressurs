@@ -18,11 +18,13 @@ export async function sendBrevoMail({
   to,
   replyTo,
   mail,
+  tags,
 }: {
   from: string
   to: string
   replyTo: string
   mail: RenderedEmail
+  tags: string[]
 }) {
   const apiKey = process.env.BREVO_API_KEY
   if (!apiKey) throw new Error("Brevo is not configured")
@@ -42,6 +44,7 @@ export async function sendBrevoMail({
       subject: mail.subject,
       htmlContent: mail.html,
       textContent: mail.text,
+      tags,
     }),
   })
 
