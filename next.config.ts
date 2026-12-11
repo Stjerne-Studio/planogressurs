@@ -20,6 +20,28 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      {
+        // CSP without script-src on purpose: it blocks framing, plugins, <base> hijacks and off-site form posts without
+        // a per-embed allowlist to keep up. Not on the two places the portal frames (below), which set their own.
+        source: "/((?!stjerne-editor).*)",
+        missing: [{ type: "query", key: "stjerne-varmekart" }],
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self'; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests",
+          },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+      {
+        source: "/:path*",
         has: [{ type: "query", key: "stjerne-varmekart" }],
         headers: [
           { key: "Content-Security-Policy", value: `frame-ancestors ${editorAncestors}` },
