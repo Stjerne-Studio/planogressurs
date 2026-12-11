@@ -11,7 +11,10 @@ const editorAncestors = [...new Set([portal, ...(process.env.NODE_ENV === "produ
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   images: {
-    qualities: [75, 100],
+    // 80 for the big photos, 100 only for drawings and the full-screen gallery.
+    qualities: [75, 80, 100],
+    // Pictures uploaded in Stjerne Editor (Vercel Blob). Other https addresses are shown unoptimised (lib/media.ts).
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com", pathname: "/**" }],
   },
   async headers() {
     return [

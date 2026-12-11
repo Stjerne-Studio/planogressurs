@@ -1,13 +1,19 @@
+import type { PuckData } from "@stjerne/editor/protocol"
+
 /**
- * Ofte stilte spørsmål, from the firm's own FAQ on the old site (www.planogressurs.no/faq, archived January 2026).
- * Text as the firm wrote it; one question that appeared twice is listed once. `featured` ones also show on the
- * front page.
+ * Ofte stilte spørsmål: edited by the firm in Stjerne Editor, as the page /faq (faqConfig in stjerne.config.tsx).
+ * The published questions are what /faq shows, what the front page picks its `featured` ones from, the FAQPage data
+ * for Google and the list in /llms.txt.
+ *
+ * The defaults below are the first draft, and what the site shows until /faq is published: the firm's own FAQ on
+ * the old site (www.planogressurs.no/faq, archived January 2026), text as the firm wrote it; one question that
+ * appeared twice is listed once.
  */
 
 export type Faq = { question: string; answer: string[]; featured?: boolean }
 export type FaqGroup = { id: string; title: string; items: Faq[] }
 
-export const faqGroups: FaqGroup[] = [
+const defaultGroups: FaqGroup[] = [
   {
     id: "firma",
     title: "Om Plan og Ressurs",
@@ -200,8 +206,92 @@ export const faqGroups: FaqGroup[] = [
   },
 ]
 
-export const allFaqs = faqGroups.flatMap((group) => group.items)
-export const featuredFaqs = allFaqs.filter((item) => item.featured)
+/** The page /faq as edited in Stjerne Editor. An answer is one text; a blank line starts a new paragraph. */
+export type FaqItemProps = { question: string; answer: string; featured: boolean }
+export type FaqGroupProps = { title: string; items: FaqItemProps[] }
+export type FaqPageProps = { eyebrow: string; heading: string; intro: string; linkLabel: string; groups: FaqGroupProps[] }
+
+export const MAX_FAQ_GROUPS = 12
+export const MAX_FAQ_PER_GROUP = 30
+
+export const faqPageDefaults: FaqPageProps = {
+  eyebrow: "FAQ",
+  heading: "Ofte stilte spørsmål",
+  intro: "Korte svar om reguleringsplaner, planprosess, uterom og eiendomsutvikling. Finner du ikke svaret?",
+  linkLabel: "Ta kontakt for en uforpliktende vurdering",
+  groups: defaultGroups.map((group) => ({
+    title: group.title,
+    items: group.items.map((item) => ({ question: item.question, answer: item.answer.join("\n\n"), featured: Boolean(item.featured) })),
+  })),
+}
+
+/** The page as the site shows it: cleaned texts, and groups with an anchor each (#om-plan-og-ressurs). */
+export type FaqPage = Omit<FaqPageProps, "groups"> & { groups: FaqGroup[] }
+
+const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "")
+
+function slug(title: string) {
+  return (
+    title
+      .toLowerCase()
+      .replace(/æ/g, "ae")
+      .replace(/ø/g, "o")
+      .replace(/å/g, "a")
+      .normalize("NFKD")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60) || "sporsmal"
+  )
+}
+
+/**
+ * The block's props as the site may show them. Fields a page doesn't have fall back to the defaults (so an
+ * unpublished /faq shows today's questions); questions without a question or an answer, and groups without any
+ * questions, are left out.
+ */
+export function cleanFaqPage(props: Partial<Record<keyof FaqPageProps, unknown>> | undefined): FaqPage {
+  const field = (key: "eyebrow" | "heading" | "intro" | "linkLabel", max: number) =>
+    typeof props?.[key] === "string" ? text(props[key], max) : faqPageDefaults[key]
+  const rawGroups = Array.isArray(props?.groups) ? props.groups : faqPageDefaults.groups
+  const used = new Set<string>()
+  const groups = rawGroups.slice(0, MAX_FAQ_GROUPS).flatMap((raw): FaqGroup[] => {
+    if (!raw || typeof raw !== "object") return []
+    const group = raw as Record<string, unknown>
+    const title = text(group.title, 120)
+    const items = (Array.isArray(group.items) ? group.items : []).slice(0, MAX_FAQ_PER_GROUP).flatMap((rawItem): Faq[] => {
+      if (!rawItem || typeof rawItem !== "object") return []
+      const item = rawItem as Record<string, unknown>
+      const question = text(item.question, 300)
+      const answer = text(item.answer, 4000)
+        .split(/\n\s*\n/)
+        .map((paragraph) => paragraph.replace(/\s+/g, " ").trim())
+        .filter(Boolean)
+      if (!question || !answer.length) return []
+      return [{ question, answer, featured: item.featured === true }]
+    })
+    if (!title || !items.length) return []
+    let id = slug(title)
+    for (let n = 2; used.has(id); n++) id = `${slug(title)}-${n}`
+    used.add(id)
+    return [{ id, title, items }]
+  })
+  return {
+    eyebrow: field("eyebrow", 80),
+    heading: field("heading", 200),
+    intro: field("intro", 800),
+    linkLabel: field("linkLabel", 80),
+    groups,
+  }
+}
+
+/** The questions on the published /faq page, cleaned; today's questions when it isn't published. */
+export function faqFromPage(page: PuckData | null): FaqPage {
+  const block = page?.content?.find((item) => item?.type === "Sporsmal")
+  return cleanFaqPage(block?.props as Partial<Record<keyof FaqPageProps, unknown>> | undefined)
+}
+
+export const allFaqs = (page: FaqPage) => page.groups.flatMap((group) => group.items)
+export const featuredFaqs = (page: FaqPage) => allFaqs(page).filter((item) => item.featured)
 
 /** schema.org FAQPage for the questions shown on a page. */
 export function faqJsonLd(items: Faq[]) {

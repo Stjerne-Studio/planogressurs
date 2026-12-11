@@ -99,7 +99,7 @@ export function ProjectGallery({ images, title }: { images: ProjectImage[]; titl
             alt={lead.alt}
             fill
             priority
-            quality={100}
+            quality={80}
             sizes="100vw"
             className="object-cover transition duration-700 group-hover:scale-[1.03]"
           />
