@@ -132,10 +132,12 @@ export default function PrivacyPage() {
         <p>
           Vi deler ikke personopplysninger med tredjeparter, med mindre det er
           nødvendig for å levere våre tjenester (for eksempel IT-leverandør
-          eller webhotell) eller vi er rettslig forpliktet. Kontaktskjemaet
-          sendes som e-post til oss. Du får en bekreftelse til adressen du
-          oppga. Opplysningene lagres i vår e-post, ikke i et eget skjemasystem
-          på nettsiden.
+          eller webhotell) eller vi er rettslig forpliktet. Vercel drifter
+          nettsiden og kontrollerer innsendinger for misbruk. Brevo sender
+          henvendelsen til oss og en bekreftelse til adressen du oppgir.
+          Vi behandler henvendelsen i e-postsystemet vårt. Brevo kan lagre
+          leveringslogger og kopier av e-post. Stjerne Studio følger opp
+          tekniske feil og leveringsstatus i driftsportalen.
         </p>
         <p>
           Stjerne Studio, som utvikler og drifter nettsiden, behandler klikk,

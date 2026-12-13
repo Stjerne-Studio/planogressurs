@@ -67,7 +67,7 @@ export async function sendContact(
   } catch (error) {
     console.error(
       "[contact] Inquiry mail failed",
-      error instanceof Error ? error.message : "unknown"
+      error instanceof BrevoError ? error.status : "unknown"
     )
     // Only a code goes to the portal: Brevo's message can quote the visitor's address.
     const detail =
@@ -82,7 +82,7 @@ export async function sendContact(
     )
   }
 
-  // The inquiry has reached Plan og Ressurs, so the form worked: a failed receipt is only logged, not reported.
+  // Brevo has accepted the inquiry, so the form worked: a failed receipt is only logged, not reported.
   let receiptSent = false
   try {
     await sendBrevoMail({
@@ -96,7 +96,7 @@ export async function sendContact(
   } catch (error) {
     console.error(
       "[contact] Receipt request failed",
-      error instanceof Error ? error.message : "unknown"
+      error instanceof BrevoError ? error.status : "unknown"
     )
   }
 
@@ -115,7 +115,7 @@ async function looksLikeBot() {
   } catch (error) {
     console.error(
       "[contact] BotID check failed",
-      error instanceof Error ? error.message : "unknown"
+      error instanceof BrevoError ? error.status : "unknown"
     )
     return false
   }

@@ -28,10 +28,11 @@ export function monitorSecret() {
 export async function reportFormProblem(code: FormProblem, detail?: string) {
   const secret = monitorSecret()
   const portal = process.env.FORM_MONITOR_URL?.trim().replace(/\/$/, "")
-  if (!secret || !portal) return
+  if (!secret || portal !== "https://portalen.stjernestudio.no") return
   try {
     const response = await fetch(`${portal}/api/forms/signal`, {
       method: "POST",
+      redirect: "error",
       headers: { authorization: `Bearer ${secret}`, "content-type": "application/json" },
       body: JSON.stringify({ tag: SITE_TAG, code, detail }),
       signal: AbortSignal.timeout(5_000),
@@ -45,10 +46,12 @@ export async function reportFormProblem(code: FormProblem, detail?: string) {
 /** What /api/form-health answers: is everything the form needs in place, and does Brevo accept it. */
 export async function formHealth() {
   const { from, to } = mailSettings()
+  const validAddress = (value: string) => /^[^\s@<>;,]+@[^\s@<>;,]+\.[^\s@<>;,]+$/.test(parseMailbox(value).email)
   const checks: Check[] = [
+    { id: "signal", ok: process.env.FORM_MONITOR_URL?.trim().replace(/\/$/, "") === "https://portalen.stjernestudio.no" },
     { id: "api_key", ok: brevoConfigured() },
-    { id: "sender", ok: Boolean(parseMailbox(from).email.includes("@")) },
-    { id: "recipient", ok: Boolean(parseMailbox(to).email.includes("@")) },
+    { id: "sender", ok: validAddress(from) },
+    { id: "recipient", ok: validAddress(to) },
   ]
   const key = process.env.BREVO_API_KEY?.trim()
   if (key) {

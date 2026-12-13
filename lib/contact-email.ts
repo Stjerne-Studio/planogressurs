@@ -20,7 +20,7 @@ export type RenderedEmail = {
 
 export function renderInquiryEmail(inquiry: Inquiry): RenderedEmail {
   const { name, email, phone, kind, message } = inquiry
-  const subject = `Henvendelse fra ${name}: ${kind}`.slice(0, 180)
+  const subject = "Ny henvendelse fra nettsiden"
   const rows: [string, string][] = [
     ["Type", kind],
     ["E-post", email],

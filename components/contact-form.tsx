@@ -15,7 +15,7 @@ import Link from "next/link"
 
 import { sendContact } from "@/app/(site)/kontakt/actions"
 import { buttonVariants } from "@/components/ui/button"
-import { firm, inquiryTypes } from "@/lib/content/firm"
+import { inquiryTypes } from "@/lib/content/firm"
 import { initialContactState, parseInquiry } from "@/lib/contact-inquiry"
 
 export function ContactForm() {
@@ -82,7 +82,7 @@ export function ContactForm() {
           </p>
           <h3 className="mt-3 text-3xl">Henvendelsen er sendt</h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Takk. Meldingen er sendt til {firm.email}. Vi svarer til
+            Takk. Meldingen er sendt til Plan og Ressurs. Vi svarer til
             e-postadressen du oppga.
             {state.receipt ? " En bekreftelse er sendt til samme adresse." : ""}
           </p>
