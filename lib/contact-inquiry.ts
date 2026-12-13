@@ -32,10 +32,9 @@ export function parseInquiry(
   const phone = singleLine(formData.get("telefon"), 40)
   const kind = singleLine(formData.get("type"), 80)
   const message = textBlock(formData.get("melding"), 5000)
-  const consent = formData.get("samtykke") === "on"
 
   if (name.length < 2) return { ok: false, error: "Skriv inn navnet ditt." }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!/^[^\s@<>;,]+@[^\s@<>;,]+\.[^\s@<>;,]+$/.test(email)) {
     return { ok: false, error: "Skriv inn en gyldig e-postadresse." }
   }
   if (phone && !/^[0-9+().\s-]{5,40}$/.test(phone)) {
@@ -47,14 +46,6 @@ export function parseInquiry(
   if (!kinds.has(kind)) return { ok: false, error: "Velg type oppdrag." }
   if (message.length < 10)
     return { ok: false, error: "Skriv en kort melding om oppdraget." }
-  if (!consent) {
-    return {
-      ok: false,
-      error:
-        "Bekreft at vi kan bruke opplysningene til å besvare henvendelsen.",
-    }
-  }
-
   return { ok: true, inquiry: { name, email, phone, kind, message } }
 }
 

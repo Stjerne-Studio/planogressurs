@@ -42,6 +42,7 @@ export async function sendBrevoMail({
   const recipient = parseMailbox(to)
   const response = await fetch(BREVO_URL, {
     method: "POST",
+    redirect: "error",
     headers: {
       accept: "application/json",
       "api-key": apiKey,

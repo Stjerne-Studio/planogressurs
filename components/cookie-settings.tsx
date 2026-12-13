@@ -7,12 +7,12 @@ const options: { value: CookieConsent; label: string; text: string }[] = [
   {
     value: "necessary",
     label: "Bare nødvendig",
-    text: "Bare sidevisninger telles, uten informasjonskapsler. Vi husker dette valget i nettleseren din.",
+    text: "Skjema og sikkerhet virker som vanlig. Ingen valgfri statistikk.",
   },
   {
     value: "analytics",
     label: "Godta statistikk",
-    text: "Stjerne Studio måler også klikk, hvor langt ned du leser og omtrentlig sted, uten informasjonskapsler.",
+    text: "Vercel teller sidevisninger. Stjerne Studio måler klikk, lesedybde og omtrentlig sted.",
   },
 ]
 
@@ -21,12 +21,12 @@ export function CookieSettings() {
   const choice = useCookieConsent()
 
   return (
-    <div className="border border-foreground/15 p-4 sm:p-5">
+    <div data-stjerne-ignore className="border border-foreground/15 p-4 sm:p-5">
       <p className="text-sm font-medium text-foreground">Ditt valg</p>
-      <p className="mt-2 text-sm">
+      <p role="status" className="mt-2 text-sm">
         {choice === undefined && "Leser lagret valg."}
-        {choice === null && "Du har ikke tatt et valg ennå. Klikk og lesedybde måles ikke før du godtar statistikk."}
-        {choice === "necessary" && "Bare nødvendig er valgt. Klikk og lesedybde måles ikke."}
+        {choice === null && "Du har ikke tatt et valg ennå. Statistikk er av."}
+        {choice === "necessary" && "Bare nødvendig er valgt. Statistikk er av."}
         {choice === "analytics" && "Statistikk er godtatt. Du kan trekke samtykket tilbake her."}
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -50,5 +50,15 @@ export function CookieSettings() {
         })}
       </div>
     </div>
+  )
+}
+
+export function WithdrawStatistics() {
+  const choice = useCookieConsent()
+  if (choice !== "analytics") return null
+  return (
+    <button data-stjerne-ignore type="button" className="cursor-pointer underline underline-offset-4" onClick={() => writeCookieConsent("necessary")}>
+      Slå av statistikk
+    </button>
   )
 }

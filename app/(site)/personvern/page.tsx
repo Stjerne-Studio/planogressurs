@@ -15,28 +15,23 @@ export default function PrivacyPage() {
     <LegalPage
       kicker="Personvern"
       title="Personvernerklæring"
-      updated="4. desember 2026"
+      updated="13. desember 2026"
     >
       <LegalSection title="1. Hvilke opplysninger samler vi inn?">
         <p>Vi kan samle inn følgende typer personopplysninger:</p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            Opplysninger du selv oppgir: for eksempel navn, e-postadresse og
-            telefonnummer når du fyller ut kontaktskjema eller sender oss en
-            e-post.
+            Navn, e-postadresse, eventuelt telefonnummer og det du skriver om oppdraget og typen tjeneste du ønsker.
+            Vi trenger navn, e-post og en kort beskrivelse for å behandle forespørselen via nettsiden.
+            Du kan også ringe oss.
           </li>
           <li>
-            Tekniske opplysninger: serveren kan motta IP-adresse, nettlesertype
-            og lignende i vanlige serverlogger. Vi setter ikke analyse- eller
-            markedsføringscookies, og vi samler ikke inn bruksdata via
-            informasjonskapsler.
+            For å sikre drift og stanse misbruk behandler vi IP-adresse, tekniske nettleseropplysninger
+            og tidspunkt. Vi begrenser gjentatte innsendinger i et tidsvindu på ti minutter.
           </li>
           <li>
-            Bruksstatistikk: sideadresse, enhetstype og land. Hvis du godtar
-            statistikk, også omtrentlig sted (fylke og by, anslått ut fra
-            IP-adressen), hvor på siden du klikker og hvor langt ned du leser.
-            IP-adressen lagres ikke, og verktøyene lagrer ingenting i
-            nettleseren din.
+            Bare hvis du godtar statistikk, måler vi sidevisninger, henvisende side, nettleser,
+            enhetstype, land, omtrentlig sted ut fra IP-adressen, lesedybde og klikk utenfor skjemaer.
           </li>
         </ul>
       </LegalSection>
@@ -67,34 +62,24 @@ export default function PrivacyPage() {
       <LegalSection title="4. Behandlingsgrunnlag">
         <p>Behandlingen av personopplysninger skjer på grunnlag av:</p>
         <ul className="list-disc space-y-2 pl-5">
-          <li>
-            Samtykke – når du aktivt gir oss opplysninger via skjema eller tar
-            kontakt.
-          </li>
-          <li>
-            Samtykke – for klikk, lesedybde og omtrentlig sted, hvis du godtar
-            statistikk. Du kan trekke samtykket tilbake på siden om
-            informasjonskapsler.
-          </li>
-          <li>
-            Berettiget interesse – for å ivareta nettsidens drift og sikkerhet,
-            og for å telle sidevisninger.
-          </li>
-          <li>
-            Avtale – dersom du inngår avtale med oss om plan- og
-            arkitekttjenester.
-          </li>
+          <li>Vi behandler det som er nødvendig for å gi deg et tilbud du ber om eller oppfylle en avtale med deg (GDPR artikkel 6 nr. 1 bokstav b).</li>
+          <li>Vi har en berettiget interesse i å besvare andre spørsmål, følge opp kontaktpersoner i bedrifter og beskytte nettsiden mot misbruk (bokstav f). Du kan protestere på denne behandlingen.</li>
+          <li>Vi bruker samtykke for valgfri statistikk (bokstav a). Velg «Slå av statistikk» nederst på siden for å trekke det tilbake.</li>
+          <li>Vi oppbevarer regnskapsmateriale når bokføringsreglene krever det (bokstav c).</li>
         </ul>
       </LegalSection>
 
       <LegalSection title="5. Lagring og sletting">
         <p>
-          Vi lagrer personopplysninger kun så lenge det er nødvendig for
-          formålet de ble samlet inn for, eller så lenge gjeldende lovgivning
-          krever det. Henvendelser via skjema eller e-post slettes når saken er
-          ferdigbehandlet, med mindre de inngår i et kundeforhold eller må
-          oppbevares etter bokførings- eller annen lov. Bruksstatistikken
-          slettes av seg selv: klikk etter 90 dager, resten etter 14 måneder.
+          Vi behandler henvendelsen i e-postsystemet vårt. Vi sletter den når saken er avsluttet,
+          med mindre den trengs for å følge opp en avtale, et rettskrav eller en lovpålagt plikt.
+          Skjemaet har ikke noe eget meldingsarkiv på nettsiden.
+        </p>
+        <p>
+          Vi bruker tekniske logger til feilsøking, sikkerhet og kontroll av e-postleveranser.
+          Driftsportalen er satt opp med en slettefrist på 400 dager for hendelser om skjemadrift.
+          Klikkdata i portalen har en frist på 90 dager og statistikk om sidebesøk 14 måneder.
+          Valget om statistikk gjelder i 180 dager eller til du endrer eller sletter det.
         </p>
       </LegalSection>
 
@@ -130,28 +115,23 @@ export default function PrivacyPage() {
 
       <LegalSection title="7. Deling av opplysninger">
         <p>
-          Vi deler ikke personopplysninger med tredjeparter, med mindre det er
-          nødvendig for å levere våre tjenester (for eksempel IT-leverandør
-          eller webhotell) eller vi er rettslig forpliktet. Vercel drifter
-          nettsiden og kontrollerer innsendinger for misbruk. Brevo sender
-          henvendelsen til oss og en bekreftelse til adressen du oppgir.
-          Vi behandler henvendelsen i e-postsystemet vårt. Brevo kan lagre
-          leveringslogger og kopier av e-post. Stjerne Studio følger opp
-          tekniske feil og leveringsstatus i driftsportalen.
+          Vercel drifter nettstedet og kontrollerer skjemaet for misbruk med BotID.
+          Brevo leverer henvendelsen til vår e-postleverandør og kan lagre leveringslogger og e-postkopier. Brevo sender også en kort bekreftelse til adressen du fyller inn.
+          Stjerne Studio drifter løsningen og følger opp feil og leveringsstatus.
+          Driftsportalen lagrer ikke meldingsteksten. Vercel og Stjerne Studio behandler
+          besøksstatistikk når du velger det.
         </p>
         <p>
-          Stjerne Studio, som utvikler og drifter nettsiden, behandler klikk,
-          lesedybde og omtrentlig sted på våre vegne, og bare etter samtykke.
-          Vercel, som leverer nettsiden, teller sidevisninger.
+          Leverandører kan behandle data utenfor EØS, blant annet i USA.
+          Overføringer krever et gyldig grunnlag, for eksempel en beslutning om tilstrekkelig beskyttelsesnivå
+          eller EUs standardavtaleklausuler med nødvendige tilleggstiltak. Kontakt oss for opplysninger om
+          aktuelle land, vilkår og kopi av garantiene.
         </p>
       </LegalSection>
 
       <LegalSection title="8. Informasjonskapsler (cookies)">
         <p>
-          Vi benytter ikke cookies for å analysere trafikk eller markedsføre, og
-          bruksstatistikken lagrer ingenting i nettleseren. Lokal lagring i
-          nettleseren brukes bare til å huske valget ditt om statistikk. Les mer
-          i{" "}
+          Du kan lese om sikkerhetskontroll, lokal lagring og valgfri statistikk under{" "}
           <Link
             href="/informasjonskapsler"
             className="text-foreground underline decoration-lime decoration-2 underline-offset-4"

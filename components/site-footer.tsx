@@ -1,5 +1,6 @@
 "use client"
 
+import { WithdrawStatistics } from "@/components/cookie-settings"
 import { Fragment } from "react"
 import Link from "next/link"
 import { addressLines } from "@stjerne/editor/site"
@@ -118,6 +119,7 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li className="empty:hidden"><WithdrawStatistics /></li>
           </ul>
         </div>
       </div>

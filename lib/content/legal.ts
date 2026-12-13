@@ -23,26 +23,20 @@ export const legalNav = [
 export const cookieCategories = [
   {
     id: "necessary",
-    title: "Nødvendige",
-    status: "Ikke i bruk",
-    text: "Brukes for at nettsiden skal fungere, for eksempel innlogging, skjemaer og språkvalg. Slike kan ikke slås av. Denne nettsiden setter ingen nødvendige HTTP-cookies i dag.",
+    title: "Drift og sikkerhet",
+    status: "Nødvendig",
+    text: "Vercel leverer nettsiden. Når du sender skjemaet, bruker vi BotID for å stanse automatisert misbruk. Kontrollen kan bruke tekniske signaler fra enheten, nettleseren og forbindelsen din.",
   },
   {
-    id: "functional",
-    title: "Funksjonelle",
-    status: "I bruk",
-    text: "Forbedrer opplevelsen, for eksempel ved å huske valget ditt om statistikk. Ingen opplysninger sendes til oss.",
+    id: "choice",
+    title: "Ditt valg",
+    status: "Lokal lagring",
+    text: "Vi lagrer valget, versjonen av spørsmålet og tidspunktet på enheten din for å huske både ja og nei. Hvis lagring er blokkert, gjelder valget bare til du laster siden på nytt.",
   },
   {
     id: "statistics",
-    title: "Statistikk og analyse",
-    status: "I bruk, uten cookies",
-    text: "Hjelper oss å forstå hvordan nettsiden brukes. Vercel Web Analytics teller sidevisninger. Hvis du godtar statistikk, registrerer Stjerne Studio, som drifter nettsiden, også hvor på sidene det klikkes, hvor langt ned de leses og omtrentlig sted (fylke og by). Verktøyene setter ikke informasjonskapsler, lagrer ingenting i nettleseren din, lagrer ikke IP-adressen din og brukes ikke til markedsføring.",
-  },
-  {
-    id: "marketing",
-    title: "Markedsføring",
-    status: "Ikke i bruk",
-    text: "Brukes til å vise relevante annonser eller innhold på andre plattformer. Per i dag benytter ikke Plan og Ressurs AS målrettet annonsering eller deling av data til tredjeparter for markedsføring.",
+    title: "Statistikk",
+    status: "Valgfritt",
+    text: "Når du sier ja, teller Vercel Web Analytics sidevisninger. Stjerne Studio måler klikk utenfor skjemaer, lesedybde og omtrentlig sted. Dette hjelper oss å forbedre sidene. Vi bruker ikke statistikken til annonsering.",
   },
 ] as const

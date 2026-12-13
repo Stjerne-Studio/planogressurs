@@ -13,19 +13,13 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <LegalPage kicker="Personverninnstillinger" title="Informasjonskapsler" updated="4. desember 2026">
+    <LegalPage kicker="Personverninnstillinger" title="Informasjonskapsler" updated="13. desember 2026">
       <LegalSection title="Slik bruker vi informasjonskapsler">
         <p>
-          På dette nettstedet kan vi bruke informasjonskapsler (cookies) og lignende teknologi for å gi deg en best
-          mulig opplevelse. Cookies er små tekstfiler som lagres i nettleseren. Samme regler gjelder for lokal lagring
-          i nettleseren.
-        </p>
-        <p>
-          I Norge krever ekomloven samtykke før lagring som ikke er strengt nødvendig for at tjenesten du ber om skal
-          virke. {legal.controller} bruker ikke statistikk-, analyse- eller markedsføringscookies på denne nettsiden.
-          Sidevisninger telles uten at noe lagres i nettleseren din. Klikk, hvor langt ned du leser og omtrentlig
-          sted måles bare hvis du godtar statistikk, og du kan endre valget her når som helst. Den forrige nettsiden
-          på Wix kunne sette slike cookies via plattformen; det gjelder ikke her.
+          Informasjonskapsler og lokal lagring gjør det mulig å huske informasjon i nettleseren.
+          Hos {legal.controller} er statistikk slått av til du eventuelt sier ja.
+          Du kan bruke skjemaet og resten av nettstedet med bare nødvendig drift.
+          Slik endrer du valget ditt når som helst.
         </p>
         <CookieSettings />
       </LegalSection>
@@ -60,7 +54,7 @@ export default function CookiesPage() {
                 <td className="py-2 pr-4 font-mono text-xs text-foreground">cookie-notice</td>
                 <td className="py-2 pr-4">Lokal lagring</td>
                 <td className="py-2 pr-4">Husker valget ditt om statistikk</td>
-                <td className="py-2">Til du sletter den</td>
+                <td className="py-2">180 dager fra siste valg</td>
               </tr>
             </tbody>
           </table>
@@ -69,10 +63,9 @@ export default function CookiesPage() {
 
       <LegalSection title="Slik endrer du innstillinger">
         <p>
-          Du endrer eller trekker tilbake valget ditt om statistikk øverst på denne siden. Du kan også slette lokal
-          lagring og cookies i nettleseren din; da spør vi på nytt. Har du slått på «Ikke spor» (Do Not Track) eller
-          Global Privacy Control i nettleseren, sender nettsiden ingen klikk, lesedybde eller sted til Stjerne
-          Studio, uansett valg.
+          Velg «Bare nødvendig» på denne siden eller «Slå av statistikk» nederst på nettstedet.
+          Sletter du lokal lagring, spør vi på nytt. Vi respekterer også nettleserens signaler
+          «Ikke spor» og Global Privacy Control for valgfri statistikk. Vi bruker ingen markedsføringskapsler.
         </p>
         <p>
           Behandling av personopplysninger utenom cookies er beskrevet i{" "}

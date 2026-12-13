@@ -1,5 +1,6 @@
 "use server"
 
+import { createHmac, randomBytes } from "node:crypto"
 import { checkBotId } from "botid/server"
 import { headers } from "next/headers"
 import { after } from "next/server"
@@ -12,6 +13,7 @@ import { mailSettings, reportFormProblem, SITE_TAG } from "@/lib/form-monitor"
 
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_SENDS = 8
+const rateKey = randomBytes(32)
 const recentSends = new Map<string, number[]>()
 
 /**
@@ -31,7 +33,8 @@ export async function sendContact(
   if (!parsed.ok)
     return { sent: false, error: parsed.error, revision: 0, receipt: false }
 
-  if (await looksLikeBot()) {
+  const bot = await looksLikeBot()
+  if (bot === true) {
     after(() => reportFormProblem("bot_blocked"))
     return failed(
       `Vi kunne ikke sende henvendelsen fra denne nettleseren. Send e-post direkte til ${firm.email}.`
@@ -83,6 +86,8 @@ export async function sendContact(
   }
 
   // Brevo has accepted the inquiry, so the form worked: a failed receipt is only logged, not reported.
+  // If verification was unavailable, avoid sending to an unverified visitor address.
+  if (bot !== false) return { sent: true, error: "", revision: Date.now(), receipt: false }
   let receiptSent = false
   try {
     await sendBrevoMail({
@@ -117,7 +122,7 @@ async function looksLikeBot() {
       "[contact] BotID check failed",
       error instanceof BrevoError ? error.status : "unknown"
     )
-    return false
+    return null
   }
 }
 
@@ -128,22 +133,15 @@ async function clientIp() {
   return headerList.get("x-real-ip") ?? "unknown"
 }
 
-function isRateLimited(ip: string) {
+// Short-lived, process-local keys. Never send addresses to the portal.
+function isRateLimited(address: string) {
   const now = Date.now()
-  const recent = (recentSends.get(ip) ?? []).filter(
-    (sentAt) => now - sentAt < WINDOW_MS
-  )
-  if (recent.length >= MAX_SENDS) {
-    recentSends.set(ip, recent)
-    return true
+  const key = createHmac("sha256", rateKey).update(address).digest("hex")
+  for (const [id, times] of recentSends) {
+    if (now - times[times.length - 1] >= WINDOW_MS) recentSends.delete(id)
   }
-  recent.push(now)
-  recentSends.set(ip, recent)
-  if (recentSends.size > 500) {
-    for (const [key, stamps] of recentSends) {
-      if (stamps.every((sentAt) => now - sentAt >= WINDOW_MS))
-        recentSends.delete(key)
-    }
-  }
+  const recent = (recentSends.get(key) ?? []).filter((time) => now - time < WINDOW_MS)
+  if (recent.length >= MAX_SENDS || (recent.length === 0 && recentSends.size >= 2048)) return true
+  recentSends.set(key, [...recent, now])
   return false
 }

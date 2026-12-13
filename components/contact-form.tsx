@@ -52,6 +52,7 @@ export function ContactForm() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (pending) return
     const formData = new FormData(event.currentTarget)
     const parsed = parseInquiry(formData)
     if (!parsed.ok) {
@@ -102,6 +103,8 @@ export function ContactForm() {
 
   return (
     <form
+      method="post"
+      data-stjerne-ignore
       ref={formRef}
       onSubmit={onSubmit}
       noValidate
@@ -162,25 +165,14 @@ export function ContactForm() {
           autoComplete="off"
         />
       </div>
-      <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
-        <input
-          type="checkbox"
-          name="samtykke"
-          required
-          className="mt-1 size-4 shrink-0 border border-input accent-foreground"
-        />
-        <span>
-          Jeg samtykker til at opplysningene brukes til å besvare henvendelsen.
-          Se{" "}
-          <Link
-            href="/personvern"
-            className="text-foreground underline decoration-lime decoration-2 underline-offset-4"
-          >
-            personvernerklæringen
-          </Link>
-          .
-        </span>
-      </label>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        Vi bruker opplysningene for å svare deg. Brevo sender henvendelsen til oss og en kort bekreftelse til e-postadressen du oppgir.
+        Unngå fødselsnummer og sensitive opplysninger.{" "}
+        <Link href="/personvern" target="_blank" rel="noopener"
+          className="text-foreground underline decoration-lime decoration-2 underline-offset-4">
+          Les personvernerklæringen
+        </Link>.
+      </p>
       {visibleError ? (
         <p role="alert" className="text-sm text-destructive">
           {visibleError}
