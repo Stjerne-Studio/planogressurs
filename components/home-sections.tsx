@@ -37,33 +37,33 @@ import { cn } from "@/lib/utils"
 const linkClass =
   "text-xs font-semibold tracking-[0.14em] uppercase underline decoration-lime decoration-2 underline-offset-4"
 
-export function HeroSection({ eyebrow, title, text, primaryLabel, primaryHref, secondaryLabel, secondaryHref, image, alt, place, caption }: HeroProps) {
+export function HeroSection({ eyebrow, title, text, primaryLabel, primaryHref, secondaryLabel, secondaryHref, image, alt, place, caption, editing }: HeroProps & { editing?: boolean }) {
   const lines = title.split("\n").map((line) => line.trim()).filter(Boolean)
   return (
     <section className="relative min-h-[100svh] overflow-hidden bg-black text-white">
-      <HeroReel image={image} alt={alt} />
+      <HeroReel editing={editing} image={image} alt={alt} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/40" />
       <div className="relative flex min-h-[100svh] flex-col justify-end">
         <div className="mx-auto w-full max-w-6xl px-5 pt-28 pb-8">
-          {eyebrow ? <p className="text-xs font-semibold tracking-[0.18em] uppercase">{eyebrow}</p> : null}
+          {eyebrow ? <p data-stjerne-edit={editing ? "eyebrow" : undefined} className="text-xs font-semibold tracking-[0.18em] uppercase">{eyebrow}</p> : null}
           <ScaleBar className="mt-4 h-7 w-56" />
-          <h1 className="mt-5 overflow-hidden font-display text-[clamp(3.2rem,8vw,6.75rem)] leading-[0.92] text-white">
+          <h1 data-stjerne-edit={editing ? "title" : undefined} className="mt-5 overflow-hidden font-display text-[clamp(3.2rem,8vw,6.75rem)] leading-[0.92] text-white">
             {lines.map((line, index) => (
               <span key={index} className="hero-line block">
                 {line}
               </span>
             ))}
           </h1>
-          {text ? <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{text}</p> : null}
+          {text ? <p data-stjerne-edit={editing ? "text" : undefined} className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{text}</p> : null}
           <div className="mt-8 flex flex-wrap gap-3">
             {primaryLabel ? (
-              <Link href={safeHref(primaryHref)} className={cn(buttonVariants(), "bg-white text-ink hover:bg-white/90")}>
+              <Link href={safeHref(primaryHref)} data-stjerne-edit={editing ? "primaryLabel primaryHref" : undefined} className={cn(buttonVariants(), "bg-white text-ink hover:bg-white/90")}>
                 {primaryLabel}
               </Link>
             ) : null}
             {secondaryLabel ? (
               <Link
-                href={safeHref(secondaryHref)}
+                href={safeHref(secondaryHref)} data-stjerne-edit={editing ? "secondaryLabel secondaryHref" : undefined}
                 className={cn(
                   buttonVariants({ variant: "outline" }),
                   "border-white/70 bg-transparent text-white hover:bg-white/10 hover:text-white"
@@ -77,8 +77,8 @@ export function HeroSection({ eyebrow, title, text, primaryLabel, primaryHref, s
         {place || caption ? (
           <div className="border-t border-white/25">
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 text-[11px] tracking-[0.16em] text-white/75 uppercase">
-              <span>{place}</span>
-              <span>{caption}</span>
+              <span data-stjerne-edit={editing ? "place" : undefined}>{place}</span>
+              <span data-stjerne-edit={editing ? "caption" : undefined}>{caption}</span>
             </div>
           </div>
         ) : null}

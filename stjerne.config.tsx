@@ -160,7 +160,7 @@ export const config: Config<Blocks, RootProps> = {
       },
       defaultProps: heroDefaults,
       resolveData: (data) => ({ ...data, props: withDefaults(data.props, heroDefaults) }),
-      render: ({ puck: _puck, id: _id, ...props }) => <HeroSection {...withDefaults(props, heroDefaults)} />,
+      render: ({ puck, id: _id, ...props }) => <HeroSection editing={puck?.isEditing} {...withDefaults(props, heroDefaults)} />,
     },
     Kontoret: {
       label: "Kontoret (tjenestene endres av Stjerne Studio)",
