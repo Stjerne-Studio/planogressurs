@@ -14,11 +14,14 @@ export const firm = {
   postalCode: "3611",
   city: "Kongsberg",
   hours: "Man–fre 08–16",
+  /** Nymoens torg 6, 3611 Kongsberg, from Kartverket's address register (checked 18 December 2026). */
   map: {
-    lat: 0,
-    lng: 0,
+    lat: 59.670089,
+    lng: 9.648305,
   },
   founded: 2008,
+  /** In Brønnøysundregistrene, org.nr. 992 293 160, founded as Vidda Ressurs AS and renamed since. */
+  foundedDate: "2008-01-17",
   leader: {
     name: "Joar-André Halling",
     title: "Landskapsarkitekt MNLA og daglig leder",
