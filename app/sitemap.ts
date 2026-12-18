@@ -3,22 +3,11 @@ import type { MetadataRoute } from "next"
 import { firm } from "@/lib/content/firm"
 import { articles } from "@/lib/content/articles"
 import { projects } from "@/lib/content/projects"
+import { staticPaths } from "@/lib/pages"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-11-03")
-  const staticRoutes = [
-    "",
-    "/tjenester",
-    "/prosjekter",
-    "/om",
-    "/kontakt",
-    "/faq",
-    "/fagartikler",
-    "/miniordbok",
-    "/personvern",
-    "/informasjonskapsler",
-    "/vilkar",
-  ].map((path) => ({
+  const staticRoutes = staticPaths.map((path) => ({
     url: `${firm.url}${path || "/"}`,
     lastModified,
   }))

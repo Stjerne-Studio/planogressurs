@@ -1,7 +1,9 @@
 import { jsonLdScript, localBusinessJsonLd, type SiteSettings } from "@stjerne/editor/site"
 
+import { BreadcrumbData } from "@/components/breadcrumb-data"
 import { firm } from "@/lib/content/firm"
 import { services } from "@/lib/content/services"
+import { pageLabels } from "@/lib/pages"
 
 const plainOrgNumber = firm.orgNumber.replace(/\s/g, "")
 
@@ -41,5 +43,22 @@ export function StructuredData({ settings }: { settings: SiteSettings }) {
       ...socials,
     ],
   }
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(business) }} />
+  // The site itself: Google shows this name above the result, and assistants tie the site to the firm.
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${firm.url}/#nettsted`,
+    url: firm.url,
+    name: settings.business.name || firm.name,
+    alternateName: firm.shortName,
+    inLanguage: "nb-NO",
+    publisher: { "@id": `${firm.url}/#firma` },
+  }
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(business) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(website) }} />
+      <BreadcrumbData labels={pageLabels()} home={firm.url} />
+    </>
+  )
 }

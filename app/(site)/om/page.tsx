@@ -5,13 +5,14 @@ import { LinkedInIcon } from "@/components/linkedin-icon"
 import { MethodList } from "@/components/method-list"
 import { Reveal } from "@/components/reveal"
 import { firm } from "@/lib/content/firm"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Om",
   description:
     "Plan og Ressurs AS ledes av landskapsarkitekt MNLA Joar-André Halling. Kontoret er sentralt godkjent og holder til på Quben i Kongsberg.",
-  alternates: { canonical: "/om" },
-}
+  path: "/om",
+})
 
 export default function AboutPage() {
   return (

@@ -3,13 +3,14 @@ import type { Metadata } from "next"
 import { ContactPageDetails } from "@/components/contact-details"
 import { ContactForm } from "@/components/contact-form"
 import { firm } from "@/lib/content/firm"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Kontakt",
   description:
     "Kontakt Plan og Ressurs AS. Post- og besøksadresse på Quben i Kongsberg.",
-  alternates: { canonical: "/kontakt" },
-}
+  path: "/kontakt",
+})
 
 export default function ContactPage() {
   return (

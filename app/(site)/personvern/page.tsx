@@ -3,12 +3,14 @@ import Link from "next/link"
 
 import { LegalPage, LegalSection } from "@/components/legal-page"
 import { legal } from "@/lib/content/legal"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Personvernerklæring",
-  description: `Slik behandler ${legal.controller} personopplysninger på nettsiden og i henvendelser.`,
-  alternates: { canonical: "/personvern" },
-}
+  description:
+    `Slik behandler ${legal.controller} personopplysninger på nettsiden og i henvendelser.`,
+  path: "/personvern",
+})
 
 export default function PrivacyPage() {
   return (

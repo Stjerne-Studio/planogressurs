@@ -3,13 +3,14 @@ import { Suspense } from "react"
 
 import { ProjectBrowser, ProjectGrid } from "@/components/project-browser"
 import { toProjectCards } from "@/lib/content/projects"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Prosjekter",
   description:
     "Utvalg av reguleringsplaner, uterom, boliger, fritidsbebyggelse, næring og hagedesign fra Plan og Ressurs AS.",
-  alternates: { canonical: "/prosjekter" },
-}
+  path: "/prosjekter",
+})
 
 export default function ProjectsPage() {
   const cards = toProjectCards()

@@ -9,13 +9,14 @@ import { getProjectsByService, toProjectCards } from "@/lib/content/projects"
 import { services } from "@/lib/content/services"
 import { isDrawing } from "@/lib/media"
 import { cn } from "@/lib/utils"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Tjenester",
   description:
     "Eiendomsutvikling, landskapsarkitektur og arealplanlegging for utbyggere, entreprenører, kommuner og private.",
-  alternates: { canonical: "/tjenester" },
-}
+  path: "/tjenester",
+})
 
 export default function ServicesPage() {
   return (

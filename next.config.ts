@@ -8,6 +8,9 @@ import type { NextConfig } from "next"
 const portal = process.env.NEXT_PUBLIC_STJERNE_PORTAL_ORIGIN || "https://portalen.stjernestudio.no"
 const editorAncestors = [...new Set([portal, ...(process.env.NODE_ENV === "production" ? [] : ["http://localhost:3001"])])].join(" ")
 
+/** A request that asks for Markdown (AI agents) gets the page as Markdown: app/markdown and lib/markdown.ts. */
+const wantsMarkdown = [{ type: "header" as const, key: "accept", value: ".*text/markdown.*" }]
+
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   images: {
@@ -16,8 +19,30 @@ const nextConfig: NextConfig = {
     // Pictures uploaded in Stjerne Editor (Vercel Blob). Other https addresses are shown unoptimised (lib/media.ts).
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com", pathname: "/**" }],
   },
+  async rewrites() {
+    return {
+      // Same address, Markdown instead of HTML, when the request asks for it. Paths with a dot (files, /llms.txt),
+      // Next's own files, the API and Stjerne Editor are left alone.
+      beforeFiles: [
+        { source: "/", has: wantsMarkdown, destination: "/markdown" },
+        { source: "/:path((?!_next/|markdown|api/|stjerne-editor)[^.]+)", has: wantsMarkdown, destination: "/markdown/:path" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    }
+  },
   async headers() {
     return [
+      {
+        // Points agents to the description for language models and the site map (RFC 8288).
+        source: "/:path((?!_next/|api/|stjerne-editor)[^.]*)",
+        headers: [
+          {
+            key: "Link",
+            value: '</llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml"',
+          },
+        ],
+      },
       {
         source: "/:path*",
         headers: [

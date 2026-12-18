@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { articleCategories, articles, articlesIn, getArticle } from "@/lib/content/articles"
 import { firm } from "@/lib/content/firm"
+import { pageMetadata } from "@/lib/metadata"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -17,12 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const article = getArticle(slug)
   if (!article) return { title: "Fagartikkel" }
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.summary || article.dek,
-    alternates: { canonical: `/fagartikler/${article.slug}` },
-    openGraph: { type: "article", title: article.title, description: article.summary || article.dek },
-  }
+    path: `/fagartikler/${article.slug}`,
+    type: "article",
+  })
 }
 
 export default async function ArticlePage({ params }: Props) {

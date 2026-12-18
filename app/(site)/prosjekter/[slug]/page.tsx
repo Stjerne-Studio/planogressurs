@@ -6,6 +6,7 @@ import { ProjectCardView } from "@/components/project-card"
 import { ProjectGallery } from "@/components/project-lightbox"
 import { categoryLabel } from "@/lib/content/types"
 import { getProject, getRelatedProjects, projects, toProjectCards } from "@/lib/content/projects"
+import { pageMetadata } from "@/lib/metadata"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -19,23 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const project = getProject(slug)
   if (!project) return { title: "Prosjekt" }
-  return {
+  const [first] = project.images
+  return pageMetadata({
     title: project.title,
     description: project.summary,
-    alternates: { canonical: `/prosjekter/${project.slug}` },
-    openGraph: {
-      title: project.title,
-      description: project.summary,
-      images: [
-        {
-          url: project.images[0].src,
-          width: project.images[0].width,
-          height: project.images[0].height,
-          alt: project.images[0].alt,
-        },
-      ],
-    },
-  }
+    path: `/prosjekter/${project.slug}`,
+    image: { url: first.src, width: first.width, height: first.height, alt: first.alt },
+  })
 }
 
 export default async function ProjectPage({ params }: Props) {

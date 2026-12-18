@@ -3,12 +3,14 @@ import Link from "next/link"
 
 import { LegalPage, LegalSection } from "@/components/legal-page"
 import { legal } from "@/lib/content/legal"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Bruksvilkår",
-  description: `Vilkår for bruk av nettsiden til ${legal.controller}.`,
-  alternates: { canonical: "/vilkar" },
-}
+  description:
+    `Vilkår for bruk av nettsiden til ${legal.controller}.`,
+  path: "/vilkar",
+})
 
 export default function TermsPage() {
   return (

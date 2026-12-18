@@ -3,13 +3,14 @@ import Link from "next/link"
 
 import { Reveal } from "@/components/reveal"
 import { articleCategories, articlesIn } from "@/lib/content/articles"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Fagartikler",
   description:
     "Fagartikler om eiendomsutvikling, landskapsarkitektur og arealplanlegging: tomtekjøp, tidligfase, reguleringsplan, innsigelser, ROS og bruk av KI.",
-  alternates: { canonical: "/fagartikler" },
-}
+  path: "/fagartikler",
+})
 
 export default function ArticlesPage() {
   return (

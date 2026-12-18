@@ -4,12 +4,14 @@ import Link from "next/link"
 import { CookieSettings } from "@/components/cookie-settings"
 import { LegalPage, LegalSection } from "@/components/legal-page"
 import { cookieCategories, legal } from "@/lib/content/legal"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Informasjonskapsler",
-  description: `Oversikt over informasjonskapsler og personverninnstillinger hos ${legal.controller}.`,
-  alternates: { canonical: "/informasjonskapsler" },
-}
+  description:
+    `Oversikt over informasjonskapsler og personverninnstillinger hos ${legal.controller}.`,
+  path: "/informasjonskapsler",
+})
 
 export default function CookiesPage() {
   return (

@@ -4,13 +4,14 @@ import Link from "next/link"
 import { Reveal } from "@/components/reveal"
 import { firm } from "@/lib/content/firm"
 import { glossary } from "@/lib/content/glossary"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Miniordbok",
   description:
     "Korte forklaringer på ord i arealplanlegging og eiendomsutvikling: BYA, BRA, reguleringsplan, hensynssone, LNFR, ROS-analyse og KI i planarbeid.",
-  alternates: { canonical: "/miniordbok" },
-}
+  path: "/miniordbok",
+})
 
 function termId(term: string) {
   return term
